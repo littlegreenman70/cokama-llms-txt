@@ -93,7 +93,7 @@ final class Sections {
 			}
 			$items[] = array(
 				'url'         => get_permalink( $post ),
-				'title'       => get_the_title( $post ),
+				'title'       => self::plain_text( get_the_title( $post ) ),
 				'description' => self::short_description( $post ),
 			);
 			if ( count( $items ) >= $max ) {
@@ -131,18 +131,28 @@ final class Sections {
 	 * @return string
 	 */
 	public static function short_description( $post ) {
-		$excerpt = trim( wp_strip_all_tags( (string) $post->post_excerpt ) );
+		$excerpt = self::plain_text( (string) $post->post_excerpt );
 		if ( '' !== $excerpt ) {
 			return $excerpt;
 		}
-		$text = trim( wp_strip_all_tags( (string) $post->post_content ) );
-		$text = preg_replace( '/\s+/', ' ', $text );
-		if ( ! is_string( $text ) || '' === $text ) {
+		$text = self::plain_text( (string) $post->post_content );
+		if ( '' === $text ) {
 			return '';
 		}
 		if ( preg_match( '/^(.{1,180}?[.!?])(\s|$)/u', $text, $m ) ) {
 			return $m[1];
 		}
 		return function_exists( 'mb_substr' ) ? (string) mb_substr( $text, 0, 160 ) : substr( $text, 0, 160 );
+	}
+
+	/**
+	 * @param string $text Text.
+	 * @return string
+	 */
+	public static function plain_text( $text ) {
+		$text = wp_strip_all_tags( $text );
+		$text = html_entity_decode( $text, ENT_QUOTES, 'UTF-8' );
+		$text = preg_replace( '/\s+/', ' ', $text );
+		return is_string( $text ) ? trim( $text ) : '';
 	}
 }
