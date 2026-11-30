@@ -51,7 +51,7 @@ final class Ajax {
 	public function preview() {
 		$nonce = isset( $_REQUEST['nonce'] ) ? sanitize_text_field( wp_unslash( (string) $_REQUEST['nonce'] ) ) : '';
 		if ( ! wp_verify_nonce( $nonce, 'iwiell_preview' ) ) {
-			wp_die( -1, 403 );
+			wp_die( '-1', '', array( 'response' => 403 ) );
 		}
 		$cap = (string) $this->core->config( 'capability' );
 		if ( ! current_user_can( $cap ? $cap : 'manage_options' ) ) {
