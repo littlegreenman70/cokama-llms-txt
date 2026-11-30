@@ -3,7 +3,7 @@
  * Plugin Name:       iWorks.ie llms.txt & AI Crawler Control
  * Plugin URI:        https://iworks.ie/wp-tools/llms-txt/
  * Description:       Serves an /llms.txt file for AI tools and lets you choose which AI crawlers robots.txt allows.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            iWorks.ie
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'IWIELL_VERSION', '1.0.0' );
+define( 'IWIELL_VERSION', '1.0.1' );
 define( 'IWIELL_FILE', __FILE__ );
 define( 'IWIELL_PATH', plugin_dir_path( __FILE__ ) );
 define( 'IWIELL_URL', plugin_dir_url( __FILE__ ) );
@@ -38,6 +38,15 @@ function iwiell_requirements_notice( $message ) {
 			echo '<div class="notice notice-error"><p>' . esc_html( $message ) . '</p></div>';
 		}
 	);
+}
+
+/**
+ * Missing vendor-prefixed library message.
+ *
+ * @return string
+ */
+function iwiell_missing_vendor_message() {
+	return __( 'iWorks.ie llms.txt & AI Crawler Control is missing its vendor-prefixed library. Run composer install, or install the release zip from iworks.ie.', 'iworksie-llms-txt' );
 }
 
 if ( version_compare( PHP_VERSION, IWIELL_MIN_PHP, '<' ) ) {
@@ -67,9 +76,7 @@ if ( isset( $wp_version ) && version_compare( $wp_version, IWIELL_MIN_WP, '<' ) 
 
 $iwiell_prefixed = IWIELL_PATH . 'vendor-prefixed/autoload.php';
 if ( ! is_readable( $iwiell_prefixed ) ) {
-	iwiell_requirements_notice(
-		__( 'iWorks.ie llms.txt & AI Crawler Control is missing its vendor-prefixed library. Run composer install, or install the release zip from iworks.ie.', 'iworksie-llms-txt' )
-	);
+	iwiell_requirements_notice( iwiell_missing_vendor_message() );
 	return;
 }
 require_once $iwiell_prefixed;
@@ -116,7 +123,12 @@ add_action(
 register_activation_hook(
 	__FILE__,
 	static function ( $network_wide ) {
-		require_once IWIELL_PATH . 'vendor-prefixed/autoload.php';
+		$prefixed = IWIELL_PATH . 'vendor-prefixed/autoload.php';
+		if ( ! is_readable( $prefixed ) ) {
+			iwiell_requirements_notice( iwiell_missing_vendor_message() );
+			return;
+		}
+		require_once $prefixed;
 		$iwiell_autoload = IWIELL_PATH . 'vendor/autoload.php';
 		if ( is_readable( $iwiell_autoload ) ) {
 			require_once $iwiell_autoload;
@@ -127,8 +139,11 @@ register_activation_hook(
 
 register_deactivation_hook(
 	__FILE__,
-	static function () {
-		\IWorksIE\LlmsTxt\Support\Rewrite::flush_off();
+	static function ( $network_wide ) {
+		if ( ! class_exists( '\IWorksIE\LlmsTxt\Support\Installer' ) ) {
+			return;
+		}
+		\IWorksIE\LlmsTxt\Support\Installer::deactivate( (bool) $network_wide );
 	}
 );
 
