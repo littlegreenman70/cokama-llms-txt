@@ -1,6 +1,6 @@
 <?php
 /**
- * Known AI crawlers, presets, and robots.txt output (LT5, LT6, LT7).
+ * Known AI crawlers, presets, and robots.txt extra lines.
  *
  * @package IWorksIE\LlmsTxt
  */
@@ -8,7 +8,7 @@
 namespace IWorksIE\LlmsTxt\Support;
 
 /**
- * Crawler catalog.
+ * Crawler catalog and robots.txt extras.
  */
 final class Crawlers {
 
@@ -18,6 +18,8 @@ final class Crawlers {
 	const PRESET_CUSTOM         = 'custom';
 
 	/**
+	 * Known crawlers shown on the AI crawlers screen.
+	 *
 	 * @return array<string,array{label:string,used_for:string}>
 	 */
 	public static function catalog() {
@@ -100,6 +102,8 @@ final class Crawlers {
 	}
 
 	/**
+	 * Preset ids and labels.
+	 *
 	 * @return array<string,string>
 	 */
 	public static function presets() {
@@ -112,6 +116,8 @@ final class Crawlers {
 	}
 
 	/**
+	 * Map every crawler to allow or block for a named preset.
+	 *
 	 * @param string $preset Preset id.
 	 * @return array<string,string>
 	 */
@@ -138,6 +144,8 @@ final class Crawlers {
 	}
 
 	/**
+	 * Hook robots.txt filtering.
+	 *
 	 * @return void
 	 */
 	public static function hooks() {
@@ -191,5 +199,35 @@ final class Crawlers {
 			$lines[] = 'Disallow: /';
 		}
 		return implode( "\n", $lines ) . "\n";
+	}
+
+	/**
+	 * WordPress core robots.txt body before this plugin's extra lines.
+	 *
+	 * @param string $blog_public blog_public ('1' or '0').
+	 * @return string
+	 */
+	public static function wordpress_core_robots( $blog_public ) {
+		$output = "User-agent: *\n";
+		if ( '0' === (string) $blog_public ) {
+			$output .= "Disallow: /\n";
+			return $output;
+		}
+		$site_url = function_exists( 'site_url' ) ? wp_parse_url( site_url() ) : array();
+		$path     = ( is_array( $site_url ) && ! empty( $site_url['path'] ) ) ? $site_url['path'] : '';
+		$output  .= 'Disallow: ' . $path . "/wp-admin/\n";
+		$output  .= 'Allow: ' . $path . "/wp-admin/admin-ajax.php\n";
+		return $output;
+	}
+
+	/**
+	 * Full robots.txt this plugin would produce (core file plus extra lines).
+	 *
+	 * @param array<string,mixed> $settings    Settings.
+	 * @param string              $blog_public blog_public ('1' or '0').
+	 * @return string
+	 */
+	public static function full_robots( $settings, $blog_public ) {
+		return self::wordpress_core_robots( $blog_public ) . self::extra_robots( $settings, $blog_public );
 	}
 }

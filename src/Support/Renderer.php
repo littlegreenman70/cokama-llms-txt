@@ -1,6 +1,6 @@
 <?php
 /**
- * llms.txt Markdown renderer (LT2).
+ * Render llms.txt as Markdown from settings, site name and resolved sections.
  *
  * @package IWorksIE\LlmsTxt
  */
@@ -8,14 +8,16 @@
 namespace IWorksIE\LlmsTxt\Support;
 
 /**
- * Pure renderer.
+ * Pure Markdown renderer for /llms.txt.
  */
 final class Renderer {
 
 	/**
-	 * @param array<string,mixed>            $settings Settings.
+	 * Render the file body.
+	 *
+	 * @param array<string,mixed>            $settings  Settings.
 	 * @param string                         $site_name Site name.
-	 * @param array<int,array<string,mixed>> $sections Resolved sections with items.
+	 * @param array<int,array<string,mixed>> $sections  Resolved sections with items.
 	 * @return string
 	 */
 	public static function render( $settings, $site_name, $sections ) {
@@ -40,10 +42,13 @@ final class Renderer {
 			$lines[] = '## ' . self::escape_heading( $title );
 			foreach ( $items as $item ) {
 				$url   = isset( $item['url'] ) ? (string) $item['url'] : '';
-				$label = isset( $item['title'] ) ? (string) $item['title'] : $url;
+				$label = isset( $item['title'] ) ? (string) $item['title'] : '';
 				$desc  = isset( $item['description'] ) ? (string) $item['description'] : '';
 				if ( '' === $url ) {
 					continue;
+				}
+				if ( '' === $label ) {
+					$label = $url;
 				}
 				$line = '- [' . self::escape_link_text( $label ) . '](' . self::escape_url( $url ) . ')';
 				if ( '' !== trim( $desc ) ) {
@@ -56,14 +61,22 @@ final class Renderer {
 	}
 
 	/**
+	 * Escape a heading, keeping # inside the text (for example C# Training).
+	 *
 	 * @param string $text Text.
 	 * @return string
 	 */
 	public static function escape_heading( $text ) {
-		return str_replace( array( "\n", "\r", '#' ), array( ' ', ' ', '' ), $text );
+		$text = str_replace( array( "\n", "\r" ), array( ' ', ' ' ), $text );
+		if ( 0 === strpos( $text, '#' ) ) {
+			$text = '\\' . $text;
+		}
+		return $text;
 	}
 
 	/**
+	 * Flatten newlines in a blockquote line.
+	 *
 	 * @param string $text Text.
 	 * @return string
 	 */
@@ -72,6 +85,8 @@ final class Renderer {
 	}
 
 	/**
+	 * Normalise paragraph newlines.
+	 *
 	 * @param string $text Text.
 	 * @return string
 	 */
@@ -80,6 +95,8 @@ final class Renderer {
 	}
 
 	/**
+	 * Escape square brackets in link labels.
+	 *
 	 * @param string $text Text.
 	 * @return string
 	 */
@@ -89,6 +106,8 @@ final class Renderer {
 	}
 
 	/**
+	 * Percent-encode parentheses and spaces in URLs.
+	 *
 	 * @param string $url URL.
 	 * @return string
 	 */

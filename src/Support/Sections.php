@@ -1,6 +1,6 @@
 <?php
 /**
- * Resolve sections into items. Never include private or password-protected content (LT2).
+ * Resolve sections into public items. Never include private or password-protected content.
  *
  * @package IWorksIE\LlmsTxt
  */
@@ -8,11 +8,13 @@
 namespace IWorksIE\LlmsTxt\Support;
 
 /**
- * Section queries.
+ * Builds the list of links for each llms.txt section.
  */
 final class Sections {
 
 	/**
+	 * Resolve stored sections into titles and items.
+	 *
 	 * @param array<string,mixed> $settings Settings.
 	 * @return array<int,array<string,mixed>>
 	 */
@@ -40,13 +42,18 @@ final class Sections {
 	}
 
 	/**
+	 * Query public posts of an allowed type.
+	 *
 	 * @param array<string,mixed> $section Section.
 	 * @param bool                $noindex Exclude noindex.
 	 * @return array<int,array{url:string,title:string,description:string}>
 	 */
 	public static function query_items( $section, $noindex ) {
 		$post_type = isset( $section['post_type'] ) ? (string) $section['post_type'] : 'page';
-		$max       = isset( $section['max'] ) ? (int) $section['max'] : 20;
+		if ( ! Settings::is_allowed_post_type( $post_type ) ) {
+			return array();
+		}
+		$max = isset( $section['max'] ) ? (int) $section['max'] : 20;
 		if ( $max < 1 ) {
 			$max = 1;
 		}
@@ -77,8 +84,8 @@ final class Sections {
 		if ( 'page' === $post_type && ! empty( $section['top_level_only'] ) ) {
 			$items[] = array(
 				'url'         => $home,
-				'title'       => function_exists( 'get_bloginfo' ) ? (string) get_bloginfo( 'name', 'display' ) : 'Home',
-				'description' => function_exists( 'get_bloginfo' ) ? (string) get_bloginfo( 'description', 'display' ) : '',
+				'title'       => Settings::site_name() ? Settings::site_name() : 'Home',
+				'description' => Settings::tagline(),
 			);
 		}
 		foreach ( $query->posts as $post ) {
@@ -104,7 +111,7 @@ final class Sections {
 	}
 
 	/**
-	 * Yoast or Rank Math noindex.
+	 * Whether Yoast or Rank Math marks the post noindex.
 	 *
 	 * @param int $post_id Post ID.
 	 * @return bool
@@ -125,7 +132,7 @@ final class Sections {
 	}
 
 	/**
-	 * Excerpt or first sentence.
+	 * Excerpt or first sentence as plain text.
 	 *
 	 * @param \WP_Post $post Post.
 	 * @return string
@@ -146,6 +153,8 @@ final class Sections {
 	}
 
 	/**
+	 * Strip tags and decode HTML entities.
+	 *
 	 * @param string $text Text.
 	 * @return string
 	 */

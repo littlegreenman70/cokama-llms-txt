@@ -1,6 +1,6 @@
 <?php
 /**
- * Conflict detection (LT4). Default: do not serve a second llms.txt.
+ * Detect other llms.txt providers and physical files so this plugin does not serve a second copy.
  *
  * @package IWorksIE\LlmsTxt
  */
@@ -8,11 +8,13 @@
 namespace IWorksIE\LlmsTxt\Support;
 
 /**
- * Conflicts.
+ * Conflict detection for /llms.txt and robots.txt.
  */
 final class Conflicts {
 
 	/**
+	 * All current conflicts.
+	 *
 	 * @return array<int,array{id:string,message:string,blocks:bool}>
 	 */
 	public static function all() {
@@ -38,6 +40,13 @@ final class Conflicts {
 				'blocks'  => true,
 			);
 		}
+		if ( self::home_in_subdirectory() ) {
+			$out[] = array(
+				'id'      => 'subdirectory',
+				'message' => __( 'This site’s home URL is in a subdirectory. Crawlers only read /llms.txt and /robots.txt at the domain root, so these rules will not be seen.', 'iworksie-llms-txt' ),
+				'blocks'  => false,
+			);
+		}
 		$other = self::other_plugin();
 		if ( '' !== $other ) {
 			$out[] = array(
@@ -56,19 +65,18 @@ final class Conflicts {
 	/**
 	 * Whether this plugin should serve /llms.txt.
 	 *
+	 * Physical files and Plain permalinks always win. “Use iWorks.ie's instead” overrides other plugins.
+	 *
 	 * @param array<string,mixed> $settings Settings.
 	 * @return bool
 	 */
 	public static function should_serve( $settings ) {
 		$override = ! empty( $settings['use_iworks_llms'] );
 		foreach ( self::all() as $row ) {
+			if ( 'plain' === $row['id'] || 'physical_llms' === $row['id'] ) {
+				return false;
+			}
 			if ( ! empty( $row['blocks'] ) && ! $override ) {
-				return false;
-			}
-			if ( 'plain' === $row['id'] ) {
-				return false;
-			}
-			if ( 'physical_llms' === $row['id'] ) {
 				return false;
 			}
 		}
@@ -76,25 +84,44 @@ final class Conflicts {
 	}
 
 	/**
+	 * Whether a physical llms.txt exists at the home path.
+	 *
 	 * @return bool
 	 */
 	public static function physical_llms() {
-		return is_readable( ABSPATH . 'llms.txt' );
+		return is_readable( self::home_path() . 'llms.txt' );
 	}
 
 	/**
+	 * Whether a physical robots.txt exists at the home path.
+	 *
 	 * @return bool
 	 */
 	public static function physical_robots() {
-		return is_readable( ABSPATH . 'robots.txt' );
+		return is_readable( self::home_path() . 'robots.txt' );
 	}
 
 	/**
+	 * Whether permalinks are Plain.
+	 *
 	 * @return bool
 	 */
 	public static function plain_permalinks() {
 		$struct = (string) get_option( 'permalink_structure', '' );
 		return ( '' === $struct );
+	}
+
+	/**
+	 * Whether home_url() includes a subdirectory path.
+	 *
+	 * @return bool
+	 */
+	public static function home_in_subdirectory() {
+		$path = wp_parse_url( home_url( '/' ), PHP_URL_PATH );
+		if ( ! is_string( $path ) || '' === $path || '/' === $path ) {
+			return false;
+		}
+		return true;
 	}
 
 	/**
@@ -115,6 +142,41 @@ final class Conflicts {
 				return 'Rank Math';
 			}
 		}
+		if ( defined( 'AIOSEO_VERSION' ) ) {
+			return 'All in One SEO';
+		}
+		if ( defined( 'SEOPRESS_VERSION' ) ) {
+			return 'SEOPress';
+		}
+		if ( self::plugin_is_active( 'website-llms-txt/website-llms-txt.php' ) || self::plugin_is_active( 'llms-txt/llms-txt.php' ) ) {
+			return 'Website LLMs.txt';
+		}
 		return '';
+	}
+
+	/**
+	 * Filesystem path that corresponds to the site home URL.
+	 *
+	 * @return string
+	 */
+	private static function home_path() {
+		if ( ! function_exists( 'get_home_path' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/file.php';
+		}
+		$path = get_home_path();
+		return is_string( $path ) ? $path : ABSPATH;
+	}
+
+	/**
+	 * Whether a plugin file is active.
+	 *
+	 * @param string $file Plugin basename.
+	 * @return bool
+	 */
+	private static function plugin_is_active( $file ) {
+		if ( ! function_exists( 'is_plugin_active' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/plugin.php';
+		}
+		return is_plugin_active( $file );
 	}
 }
