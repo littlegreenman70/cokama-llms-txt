@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: iWorks.ie llms.txt & AI Crawler Control 1.0.0\n"
+"Project-Id-Version: iWorks.ie llms.txt & AI Crawler Control 1.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/iworksie-llms-txt\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-29T20:46:00+00:00\n"
+"POT-Creation-Date: 2026-11-30T15:55:37+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: iworksie-llms-txt\n"
@@ -26,7 +26,7 @@ msgstr ""
 
 #. Description of the plugin
 #: iworksie-llms-txt.php
-#: src/Plugin.php:71
+#: src/Plugin.php:82
 msgid "Serves an /llms.txt file for AI tools and lets you choose which AI crawlers robots.txt allows."
 msgstr ""
 
@@ -40,283 +40,331 @@ msgstr ""
 msgid "https://iworks.ie/"
 msgstr ""
 
+#: iworksie-llms-txt.php:49
+msgid "iWorks.ie llms.txt & AI Crawler Control is missing its vendor-prefixed library. Run composer install, or install the release zip from iworks.ie."
+msgstr ""
+
 #. translators: 1: required PHP version, 2: current PHP version
-#: iworksie-llms-txt.php:47
+#: iworksie-llms-txt.php:56
 #, php-format
 msgid "iWorks.ie llms.txt & AI Crawler Control requires PHP %1$s or higher. This site is running PHP %2$s."
 msgstr ""
 
 #. translators: 1: required WordPress version, 2: current WordPress version
-#: iworksie-llms-txt.php:60
+#: iworksie-llms-txt.php:69
 #, php-format
 msgid "iWorks.ie llms.txt & AI Crawler Control requires WordPress %1$s or higher. This site is running WordPress %2$s."
 msgstr ""
 
-#: iworksie-llms-txt.php:71
-msgid "iWorks.ie llms.txt & AI Crawler Control is missing its vendor-prefixed library. Run composer install, or install the release zip from iworks.ie."
-msgstr ""
-
-#: iworksie-llms-txt.php:101
+#: iworksie-llms-txt.php:108
 msgid "iWorks.ie llms.txt & AI Crawler Control could not load its shared tools library."
 msgstr ""
 
-#: src/Admin/Ajax.php:47
+#: src/Admin/Ajax.php:58
 msgid "You cannot run this tool."
 msgstr ""
 
-#: src/Admin/Screens.php:47
-#: src/Admin/Screens.php:206
+#: src/Admin/Screens.php:54
+#: src/Admin/Screens.php:258
 msgid "Sorry, you are not allowed to do that."
 msgstr ""
 
-#: src/Admin/Screens.php:55
-#: src/Plugin.php:82
-#: src/Plugin.php:83
+#: src/Admin/Screens.php:62
+#: src/Plugin.php:93
+#: src/Plugin.php:94
 msgid "llms.txt"
 msgstr ""
 
-#: src/Admin/Screens.php:56
+#: src/Admin/Screens.php:63
 msgid "AI crawlers"
 msgstr ""
 
-#: src/Admin/Screens.php:79
+#: src/Admin/Screens.php:68
+msgid "Settings saved."
+msgstr ""
+
+#: src/Admin/Screens.php:91
 msgid "Well-behaved crawlers follow robots.txt; others may not. This plugin does not remove content already collected, and it does not lock anything."
 msgstr ""
 
-#: src/Admin/Screens.php:87
+#: src/Admin/Screens.php:100
 msgid "One-line summary"
 msgstr ""
 
-#: src/Admin/Screens.php:89
+#: src/Admin/Screens.php:102
 msgid "Optional paragraph"
 msgstr ""
 
-#: src/Admin/Screens.php:94
+#: src/Admin/Screens.php:106
 msgid "Exclude pages and posts marked noindex in Yoast or Rank Math (on by default)."
 msgstr ""
 
-#: src/Admin/Screens.php:95
-msgid "Also serve /llms-full.txt (off by default)."
-msgstr ""
-
-#: src/Admin/Screens.php:97
+#: src/Admin/Screens.php:108
 msgid "Use iWorks.ie's instead"
 msgstr ""
 
-#: src/Admin/Screens.php:99
+#: src/Admin/Screens.php:110
 msgid "Sections"
 msgstr ""
 
-#: src/Admin/Screens.php:105
+#: src/Admin/Screens.php:116
 msgid "Add section"
 msgstr ""
 
-#: src/Admin/Screens.php:106
+#: src/Admin/Screens.php:117
 msgid "Preview of llms.txt"
 msgstr ""
 
-#: src/Admin/Screens.php:109
+#: src/Admin/Screens.php:120
 msgid "View your llms.txt"
 msgstr ""
 
-#: src/Admin/Screens.php:111
+#: src/Admin/Screens.php:122
 msgid "This plugin is not serving /llms.txt yet (see the warnings above)."
 msgstr ""
 
-#: src/Admin/Screens.php:113
+#: src/Admin/Screens.php:124
 msgid "Save llms.txt"
 msgstr ""
 
-#: src/Admin/Screens.php:125
-msgid "Section title"
+#: src/Admin/Screens.php:139
+#: src/Plugin.php:154
+msgid "Move section up"
 msgstr ""
 
-#: src/Admin/Screens.php:126
+#: src/Admin/Screens.php:140
+#: src/Plugin.php:155
+msgid "Move section down"
+msgstr ""
+
+#: src/Admin/Screens.php:141
+#: src/Admin/Screens.php:194
+#: src/Plugin.php:150
 msgid "Remove"
 msgstr ""
 
-#: src/Admin/Screens.php:129
-msgid "Source"
-msgstr ""
-
-#: src/Admin/Screens.php:130
-msgid "From a post type"
-msgstr ""
-
-#: src/Admin/Screens.php:131
-msgid "Manual links"
-msgstr ""
-
-#: src/Admin/Screens.php:133
-msgid "Post type"
+#: src/Admin/Screens.php:143
+#: src/Plugin.php:144
+msgid "Section title"
 msgstr ""
 
 #: src/Admin/Screens.php:146
-msgid "Link"
+#: src/Plugin.php:145
+msgid "Source"
 msgstr ""
 
-#: src/Admin/Screens.php:151
+#: src/Admin/Screens.php:147
+#: src/Plugin.php:146
+msgid "From a post type"
+msgstr ""
+
+#: src/Admin/Screens.php:148
+#: src/Plugin.php:147
+msgid "Manual links"
+msgstr ""
+
+#: src/Admin/Screens.php:150
+#: src/Plugin.php:148
+msgid "Post type"
+msgstr ""
+
+#: src/Admin/Screens.php:172
+#: src/Plugin.php:149
 msgid "Add link"
 msgstr ""
 
-#: src/Admin/Screens.php:164
-msgid "Well-behaved crawlers follow robots.txt; others may not. This does not remove content already collected. Installing this plugin with “Allow all” adds no extra robots.txt lines."
+#: src/Admin/Screens.php:189
+#: src/Plugin.php:151
+msgid "Link URL"
 msgstr ""
 
-#: src/Admin/Screens.php:166
+#: src/Admin/Screens.php:190
+#: src/Plugin.php:152
+msgid "Link title"
+msgstr ""
+
+#: src/Admin/Screens.php:191
+#: src/Plugin.php:153
+msgid "Link description"
+msgstr ""
+
+#: src/Admin/Screens.php:192
+#: src/Plugin.php:156
+msgid "Move link up"
+msgstr ""
+
+#: src/Admin/Screens.php:193
+#: src/Plugin.php:157
+msgid "Move link down"
+msgstr ""
+
+#: src/Admin/Screens.php:210
+msgid "Well-behaved crawlers follow robots.txt; others may not. This does not remove content already collected. “Allow all” adds no extra robots.txt lines unless “Discourage search engines” is on, in which case this plugin also asks the listed AI crawlers not to fetch."
+msgstr ""
+
+#: src/Admin/Screens.php:211
+msgid "ChatGPT-User, Claude-User and Perplexity-User fetch pages because a person asked, and those companies say robots.txt may not apply, so Block on those rows is weaker. Blocking Google-Extended does not keep a site out of Google’s AI Overviews, which use ordinary Googlebot. llms.txt is a community proposal and few AI companies say they read it."
+msgstr ""
+
+#: src/Admin/Screens.php:213
 msgid "Search engines are discouraged on this site (Settings → Reading). AI crawlers are asked not to fetch either."
 msgstr ""
 
-#: src/Admin/Screens.php:169
+#: src/Admin/Screens.php:216
 msgid "A physical robots.txt file exists in the site root, so these rules will not appear on the live file."
 msgstr ""
 
-#: src/Admin/Screens.php:183
+#: src/Admin/Screens.php:219
+#: src/Support/Conflicts.php:46
+msgid "This site’s home URL is in a subdirectory. Crawlers only read /llms.txt and /robots.txt at the domain root, so these rules will not be seen."
+msgstr ""
+
+#: src/Admin/Screens.php:233
 msgid "Crawler"
 msgstr ""
 
-#: src/Admin/Screens.php:183
+#: src/Admin/Screens.php:233
 msgid "Used for"
 msgstr ""
 
-#: src/Admin/Screens.php:183
+#: src/Admin/Screens.php:233
 msgid "Allow"
 msgstr ""
 
-#: src/Admin/Screens.php:183
+#: src/Admin/Screens.php:233
 msgid "Block"
 msgstr ""
 
-#: src/Admin/Screens.php:194
-msgid "Extra lines this plugin would add to robots.txt"
+#: src/Admin/Screens.php:244
+msgid "Preview of robots.txt"
 msgstr ""
 
-#: src/Admin/Screens.php:195
-msgid "(none. Allow all adds no extra lines.)"
-msgstr ""
-
-#: src/Admin/Screens.php:196
+#: src/Admin/Screens.php:246
 msgid "View the live robots.txt"
 msgstr ""
 
-#: src/Admin/Screens.php:197
+#: src/Admin/Screens.php:247
 msgid "Save crawler rules"
 msgstr ""
 
-#: src/Plugin.php:66
+#: src/Plugin.php:77
 msgid "llms.txt & AI Crawler Control"
 msgstr ""
 
-#: src/Plugin.php:73
+#: src/Plugin.php:84
 msgid "robots.txt is a request, not a lock. Well-behaved crawlers follow it; others may not."
 msgstr ""
 
-#: src/Plugin.php:75
+#: src/Plugin.php:86
 msgid "Not sure what AI tools should see? iWorks can set it up and keep it current for you →"
 msgstr ""
 
-#: src/Plugin.php:115
+#: src/Plugin.php:140
 msgid "The preview could not run. Refresh this page and try again. If you are no longer logged in, sign in first."
 msgstr ""
 
-#: src/Plugin.php:116
+#: src/Plugin.php:141
 msgid "Your login session expired. Refresh this page, then try again."
 msgstr ""
 
-#: src/Plugin.php:117
+#: src/Plugin.php:142
 msgid "The server took too long to answer. Try again."
 msgstr ""
 
-#: src/Plugin.php:118
+#: src/Plugin.php:143
 msgid "The server returned an error (HTTP 500). Look in wp-content/debug.log, then try again."
 msgstr ""
 
-#: src/Support/Conflicts.php:23
+#: src/Plugin.php:158
+msgid "Section"
+msgstr ""
+
+#: src/Support/Conflicts.php:25
 msgid "A physical llms.txt file exists in the site root. WordPress filters cannot change a file on disk, so this plugin will not serve a second one unless you turn on “Use iWorks.ie's instead” after removing or renaming that file."
 msgstr ""
 
-#: src/Support/Conflicts.php:30
+#: src/Support/Conflicts.php:32
 msgid "A physical robots.txt file exists in the site root. WordPress cannot change that file. AI crawler rules from this plugin will not appear in it."
 msgstr ""
 
-#: src/Support/Conflicts.php:37
+#: src/Support/Conflicts.php:39
 msgid "Permalinks are set to Plain. /llms.txt cannot be served through a rewrite rule until you choose a different permalink structure."
 msgstr ""
 
 #. translators: %s: plugin name
-#: src/Support/Conflicts.php:47
+#: src/Support/Conflicts.php:56
 #, php-format
 msgid "%s already serves llms.txt. This plugin will not serve a second copy unless you tick “Use iWorks.ie's instead”."
 msgstr ""
 
-#: src/Support/Crawlers.php:27
+#: src/Support/Crawlers.php:29
 msgid "OpenAI training crawler"
 msgstr ""
 
-#: src/Support/Crawlers.php:31
+#: src/Support/Crawlers.php:33
 msgid "OpenAI search indexing"
 msgstr ""
 
-#: src/Support/Crawlers.php:35
+#: src/Support/Crawlers.php:37
 msgid "ChatGPT fetching a page when a person asks"
 msgstr ""
 
-#: src/Support/Crawlers.php:39
+#: src/Support/Crawlers.php:41
 msgid "Anthropic training crawler"
 msgstr ""
 
-#: src/Support/Crawlers.php:43
+#: src/Support/Crawlers.php:45
 msgid "Anthropic search indexing"
 msgstr ""
 
-#: src/Support/Crawlers.php:47
+#: src/Support/Crawlers.php:49
 msgid "Claude fetching a page when a person asks"
 msgstr ""
 
-#: src/Support/Crawlers.php:51
+#: src/Support/Crawlers.php:53
 msgid "Google Gemini / Vertex training"
 msgstr ""
 
-#: src/Support/Crawlers.php:55
+#: src/Support/Crawlers.php:57
 msgid "Apple Intelligence training"
 msgstr ""
 
-#: src/Support/Crawlers.php:59
+#: src/Support/Crawlers.php:61
 msgid "Perplexity search crawler"
 msgstr ""
 
-#: src/Support/Crawlers.php:63
+#: src/Support/Crawlers.php:65
 msgid "Common Crawl, used to train many models"
 msgstr ""
 
-#: src/Support/Crawlers.php:67
+#: src/Support/Crawlers.php:69
 msgid "ByteDance training crawler"
 msgstr ""
 
-#: src/Support/Crawlers.php:71
+#: src/Support/Crawlers.php:73
 msgid "Meta AI training crawler"
 msgstr ""
 
-#: src/Support/Crawlers.php:75
+#: src/Support/Crawlers.php:77
 msgid "Amazon search and training crawler"
 msgstr ""
 
-#: src/Support/Crawlers.php:79
+#: src/Support/Crawlers.php:81
 msgid "Cohere training crawler"
 msgstr ""
 
-#: src/Support/Crawlers.php:107
+#: src/Support/Crawlers.php:111
 msgid "Allow all"
 msgstr ""
 
-#: src/Support/Crawlers.php:108
+#: src/Support/Crawlers.php:112
 msgid "Allow AI search but block training"
 msgstr ""
 
-#: src/Support/Crawlers.php:109
+#: src/Support/Crawlers.php:113
 msgid "Block all AI"
 msgstr ""
 
-#: src/Support/Crawlers.php:110
+#: src/Support/Crawlers.php:114
 msgid "Custom"
 msgstr ""
