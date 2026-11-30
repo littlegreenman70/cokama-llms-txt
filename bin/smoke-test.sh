@@ -66,9 +66,9 @@ docker cp "$BUILD" "$WP:/var/www/html/wp-content/plugins/iworksie-llms-txt"
 docker exec "$WP" chown -R www-data:www-data /var/www/html/wp-content/plugins
 
 if wp plugin activate iworksie-llms-txt >/dev/null; then pass "activates"; else fail "activate"; fi
-if [ "$(wp plugin get iworksie-llms-txt --field=version)" = "1.0.1" ]; then pass "version 1.0.1"; else fail "version"; fi
+if [ "$(wp plugin get iworksie-llms-txt --field=version)" = "1.2.19" ]; then pass "version 1.2.19"; else fail "version"; fi
 
-if [ "$(wp option get iwiell_db_version)" = "1.0.1" ]; then pass "writes version option only"; else fail "version option"; fi
+if [ "$(wp option get iwiell_db_version)" = "1.2.19" ]; then pass "writes version option only"; else fail "version option"; fi
 BEFORE="$(wp eval 'echo implode(",", array(home_url(), site_url()));')"
 AFTER="$(wp eval 'echo implode(",", array(home_url(), site_url()));')"
 if [ "$BEFORE" = "$AFTER" ]; then pass "home and site URL unchanged"; else fail "URLs changed"; fi

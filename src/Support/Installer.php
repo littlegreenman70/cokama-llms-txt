@@ -13,7 +13,7 @@ namespace IWorksIE\LlmsTxt\Support;
 final class Installer {
 
 	const OPTION_VERSION = 'iwiell_db_version';
-	const VERSION        = '1.0.1';
+	const VERSION        = '1.2.19';
 
 	/**
 	 * Run install on every site when network-activated.

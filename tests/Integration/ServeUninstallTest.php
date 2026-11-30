@@ -27,7 +27,7 @@ final class ServeUninstallTest extends WP_UnitTestCase {
 	 */
 	public function test_content_excludes_private_password_and_noindex() {
 		Installer::activate( false );
-		$this->assertSame( '1.0.1', (string) get_option( 'iwiell_db_version' ) );
+		$this->assertSame( '1.2.19', (string) get_option( 'iwiell_db_version' ) );
 
 		self::factory()->post->create(
 			array(
@@ -89,7 +89,7 @@ final class ServeUninstallTest extends WP_UnitTestCase {
 	public function test_uninstall_php_removes_options_and_transients() {
 		Installer::activate( false );
 		update_option( 'iwiell_settings', array( 'summary' => 'keep-me-not' ) );
-		update_option( 'iwiell_db_version', '1.0.1' );
+		update_option( 'iwiell_db_version', '1.2.19' );
 		set_transient( 'iwiell_llms_body', 'cached-body', 60 );
 
 		if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {

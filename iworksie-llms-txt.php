@@ -3,7 +3,7 @@
  * Plugin Name:       iWorks.ie llms.txt & AI Crawler Control
  * Plugin URI:        https://iworks.ie/wp-tools/llms-txt/
  * Description:       Serves an /llms.txt file for AI tools and lets you choose which AI crawlers robots.txt allows.
- * Version:           1.0.1
+ * Version:           1.2.19
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            iWorks.ie
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'IWIELL_VERSION', '1.0.1' );
+define( 'IWIELL_VERSION', '1.2.19' );
 define( 'IWIELL_FILE', __FILE__ );
 define( 'IWIELL_PATH', plugin_dir_path( __FILE__ ) );
 define( 'IWIELL_URL', plugin_dir_url( __FILE__ ) );

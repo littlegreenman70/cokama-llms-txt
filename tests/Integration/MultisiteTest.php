@@ -44,7 +44,7 @@ final class MultisiteTest extends WP_UnitTestCase {
 		Installer::activate( true );
 		foreach ( $ids as $id ) {
 			switch_to_blog( (int) $id );
-			$this->assertSame( '1.0.1', (string) get_option( 'iwiell_db_version' ) );
+			$this->assertSame( '1.2.19', (string) get_option( 'iwiell_db_version' ) );
 			$this->assertNotFalse( get_option( 'iwiell_settings', false ) );
 			restore_current_blog();
 		}

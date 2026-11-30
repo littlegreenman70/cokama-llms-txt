@@ -4,7 +4,7 @@ Tags: llms.txt, robots.txt, ai, crawler, seo
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.2.19
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -50,7 +50,18 @@ No. It only reads and serves your own site.
 
 The plugin warns you and does not serve a second copy unless you tick “Use iWorks.ie's instead”. A physical file in the site root still wins, because WordPress cannot change a file on disk.
 
+== Screenshots ==
+
+1. The llms.txt tab with a live preview of the generated file.
+2. The public /llms.txt output served through WordPress.
+3. AI crawler Allow and Block radios, including the Google-Extended note.
+4. robots.txt preview showing the full file this plugin would add to.
+5. Conflict warning when another plugin or a physical file already serves llms.txt.
+
 == Changelog ==
+
+= 1.2.19 =
+* Version aligned with the rest of the iWorks.ie suite. No functional changes.
 
 = 1.0.1 =
 * Deactivating the plugin now 404s /llms.txt instead of serving the home page.
@@ -64,6 +75,9 @@ The plugin warns you and does not serve a second copy unless you tick “Use iWo
 * First release.
 
 == Upgrade Notice ==
+
+= 1.2.19 =
+Version aligned with the rest of the iWorks.ie suite. No functional changes.
 
 = 1.0.1 =
 Fixes deactivation, 404s, HTML entities and the unused /llms-full.txt copy.
