@@ -1,6 +1,6 @@
 <?php
 /**
- * Presets and robots.txt extras (LT5, LT6).
+ * Presets and robots.txt extras.
  *
  * @package IWorksIE\LlmsTxt
  */
@@ -16,6 +16,8 @@ use PHPUnit\Framework\TestCase;
 final class CrawlersTest extends TestCase {
 
 	/**
+	 * Allow-all adds no extra robots.txt lines when search engines are allowed.
+	 *
 	 * @return void
 	 */
 	public function test_allow_all_adds_nothing() {
@@ -28,6 +30,8 @@ final class CrawlersTest extends TestCase {
 	}
 
 	/**
+	 * Block-training blocks trainers and leaves person-asked user agents allowed.
+	 *
 	 * @return void
 	 */
 	public function test_block_training_preset() {
@@ -49,6 +53,8 @@ final class CrawlersTest extends TestCase {
 	}
 
 	/**
+	 * Discouraging search engines adds Disallow for every listed AI crawler.
+	 *
 	 * @return void
 	 */
 	public function test_discourage_search_engines_blocks_all() {
@@ -56,5 +62,18 @@ final class CrawlersTest extends TestCase {
 		$extra = Crawlers::extra_robots( array( 'crawlers' => $map ), '0' );
 		$this->assertStringContainsString( 'User-agent: GPTBot', $extra );
 		$this->assertStringContainsString( 'User-agent: ChatGPT-User', $extra );
+	}
+
+	/**
+	 * Full robots preview includes WordPress core lines plus extras.
+	 *
+	 * @return void
+	 */
+	public function test_full_robots_includes_core_file() {
+		$map  = Crawlers::apply_preset( Crawlers::PRESET_ALLOW_ALL );
+		$full = Crawlers::full_robots( array( 'crawlers' => $map ), '1' );
+		$this->assertStringContainsString( 'User-agent: *', $full );
+		$this->assertStringContainsString( 'Disallow: /wp-admin/', $full );
+		$this->assertStringContainsString( 'Allow: /wp-admin/admin-ajax.php', $full );
 	}
 }

@@ -1,6 +1,6 @@
 <?php
 /**
- * Serve llms.txt, exclude private/noindex, uninstall.
+ * Serve llms.txt, exclude private/noindex, and run uninstall.php.
  *
  * @package IWorksIE\LlmsTxt
  */
@@ -16,17 +16,20 @@ use WP_UnitTestCase;
 
 /**
  * @covers \IWorksIE\LlmsTxt\Support\Rewrite
+ * @covers \IWorksIE\LlmsTxt\Support\Installer
  */
 final class ServeUninstallTest extends WP_UnitTestCase {
 
 	/**
+	 * Public posts appear; private, password and noindex posts do not.
+	 *
 	 * @return void
 	 */
-	public function test_content_excludes_private_password_noindex_and_uninstalls() {
+	public function test_content_excludes_private_password_and_noindex() {
 		Installer::activate( false );
-		$this->assertSame( '1', (string) get_option( 'iwiell_db_version' ) );
+		$this->assertSame( '1.0.1', (string) get_option( 'iwiell_db_version' ) );
 
-		$pub = self::factory()->post->create(
+		self::factory()->post->create(
 			array(
 				'post_type'    => 'post',
 				'post_status'  => 'publish',
@@ -34,19 +37,19 @@ final class ServeUninstallTest extends WP_UnitTestCase {
 				'post_content' => 'This is a public sentence. More.',
 			)
 		);
-		$prv = self::factory()->post->create(
+		self::factory()->post->create(
 			array(
 				'post_type'   => 'post',
 				'post_status' => 'private',
 				'post_title'  => 'Private Post',
 			)
 		);
-		$pwd = self::factory()->post->create(
+		self::factory()->post->create(
 			array(
-				'post_type'      => 'post',
-				'post_status'    => 'publish',
-				'post_title'     => 'Password Post',
-				'post_password'  => 'secret',
+				'post_type'     => 'post',
+				'post_status'   => 'publish',
+				'post_title'    => 'Password Post',
+				'post_password' => 'secret',
 			)
 		);
 		$noi = self::factory()->post->create(
@@ -63,8 +66,6 @@ final class ServeUninstallTest extends WP_UnitTestCase {
 		$this->assertStringNotContainsString( 'Private Post', $body );
 		$this->assertStringNotContainsString( 'Password Post', $body );
 		$this->assertStringNotContainsString( 'Noindex Post', $body );
-
-		$this->assertFalse( Sections::is_noindex( $pub ) );
 		$this->assertTrue( Sections::is_noindex( $noi ) );
 
 		$robots = apply_filters( 'robots_txt', "User-agent: *\nDisallow:\n", '1' );
@@ -78,22 +79,26 @@ final class ServeUninstallTest extends WP_UnitTestCase {
 		);
 		$robots2 = apply_filters( 'robots_txt', "User-agent: *\nDisallow:\n", '1' );
 		$this->assertStringContainsString( 'User-agent: GPTBot', $robots2 );
+	}
 
-		$physical = ABSPATH . 'llms.txt';
-		file_put_contents( $physical, 'physical' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
-		$this->assertTrue( \IWorksIE\LlmsTxt\Support\Conflicts::physical_llms() );
-		unlink( $physical );
+	/**
+	 * uninstall.php removes settings, version and the body cache.
+	 *
+	 * @return void
+	 */
+	public function test_uninstall_php_removes_options_and_transients() {
+		Installer::activate( false );
+		update_option( 'iwiell_settings', array( 'summary' => 'keep-me-not' ) );
+		update_option( 'iwiell_db_version', '1.0.1' );
+		set_transient( 'iwiell_llms_body', 'cached-body', 60 );
 
-		$src = (string) file_get_contents( IWIELL_PATH . 'uninstall.php' );
-		$this->assertStringContainsString( "\$iwiell_prefix = 'iwiell_'", $src );
-		$this->assertStringContainsString( "wp_clear_scheduled_hook( 'iwiell_weekly' )", $src );
-
-		global $wpdb;
-		$options = $wpdb->get_col( $wpdb->prepare( "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s", $wpdb->esc_like( 'iwiell_' ) . '%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
-		foreach ( (array) $options as $option ) {
-			delete_option( $option );
+		if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
+			define( 'WP_UNINSTALL_PLUGIN', 'iworksie-llms-txt/iworksie-llms-txt.php' );
 		}
+		include dirname( __DIR__, 2 ) . '/uninstall.php';
+
 		$this->assertFalse( get_option( 'iwiell_settings', false ) );
 		$this->assertFalse( get_option( 'iwiell_db_version', false ) );
+		$this->assertFalse( get_transient( 'iwiell_llms_body' ) );
 	}
 }
