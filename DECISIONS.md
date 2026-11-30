@@ -4,11 +4,15 @@
 |----------------------|----------|--------|
 | 2026-11-29 | Prefix `iwiell` / `IWIELL`, namespace `IWorksIE\LlmsTxt` | Prompt 12. |
 | 2026-11-29 | Allow-all preset writes no extra robots.txt lines | Installing must change nothing on robots.txt. |
-| 2026-11-29 | Do not serve `/llms.txt` when a physical file, Plain permalinks, or another plugin (Yoast `enable_llms_txt`) already provides one | Default in LT4. Offer “Use iWorks.ie's instead”. A physical file still wins. |
-| 2026-11-29 | `/llms-full.txt` is off by default | Prompt. |
+| 2026-11-29 | Do not serve `/llms.txt` when a physical file, Plain permalinks, or another plugin (Yoast `enable_llms_txt`) already provides one | Default in the original spec. Offer “Use iWorks.ie's instead”. A physical file still wins. |
 | 2026-11-29 | AJAX action is `iwiell_preview`, not `{prefix}_run_check` | tools-core already registers that action. |
 | 2026-11-29 | Capability is `manage_options` even on multisite | Prompt: every screen and AJAX handler checks `manage_options`; works per site. |
-| 2026-11-29 | Network activation runs install for each site | Version option, default settings, rewrite flush per site. |
+| 2026-11-29 | Network activation runs install for each site | Version option, default settings, rewrite option dropped per site. |
 | 2026-11-29 | Rate link still points at wordpress.org/plugins/iworksie-llms-txt/ | Matches the rest of the suite footer. Not submitted from this work. |
 | 2026-11-29 | Tested up to 7.1 | Latest WordPress tag is 7.1.5. |
 | 2026-11-29 | Rank Math is flagged only when its llms module is on | A blanket `rank_math()` check would warn even when Rank Math is not serving llms.txt. |
+| 2026-11-30 | Keep text domain `iworksie-llms-txt` | wordpress.org slug is built from the Plugin Name. If wordpress.org assigns a different slug, the text domain and `wporg_url` must be changed to match before release. |
+| 2026-11-30 | Remove `/llms-full.txt` in 1.0.1 | It was an exact copy of `/llms.txt`. A real full-text version (each item converted to plain Markdown with a size cap) is deferred to a later version. |
+| 2026-11-30 | Deactivation deletes `rewrite_rules` instead of flushing | Flushing while the plugin is still loaded writes the plugin’s rules back, so `/llms.txt` kept serving the home page. |
+| 2026-11-30 | “Use iWorks.ie's instead” wins over Rank Math | Rank Math is detected via `RANK_MATH_VERSION` and `rank_math_modules`. With the override on, `should_serve` is true and this plugin’s `template_redirect` callback at priority 0 sends `/llms.txt` and exits before a later Rank Math hook can run. Physical files and Plain permalinks still win. |
+| 2026-11-30 | Perplexity-User is documented, not added to the catalog | Adding a crawler would change robots.txt for Block all installs. The weaker-Block claim still names it. |

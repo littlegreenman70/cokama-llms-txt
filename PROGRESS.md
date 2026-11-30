@@ -1,5 +1,13 @@
 # Progress
 
+## 2026-11-30
+
+- Review fixes for 1.0.1 on branch `claude/iworksie-llms-txt-1.0.0` (reviewed at `ac4bfb9`).
+- High: deactivation deletes `rewrite_rules`; `/llms-full.txt` removed; conflict 404s; entities decoded.
+- Medium: slug notes, public post types only, JS counters + reorder, multisite `number => 0`, `get_home_path()`, full robots preview, claims.
+- Low: body cache, no flush on save, autoload guard, link labels, heading `#`, real uninstall.php, extra SEO plugins.
+- Next: lint, tests, build, CI, Plugin Check, install on www.iworks.new, Playwright.
+
 ## 2026-11-29
 
 - Repo: https://github.com/littlegreenman70/iworksie-llms-txt

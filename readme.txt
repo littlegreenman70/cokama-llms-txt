@@ -4,7 +4,7 @@ Tags: llms.txt, robots.txt, ai, crawler, seo
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -18,7 +18,11 @@ iWorks.ie llms.txt & AI Crawler Control serves `/llms.txt` through WordPress (no
 
 `robots.txt` is a request, not a lock. Well-behaved crawlers follow it; others may not. This plugin does not remove content already collected.
 
-Installing it with the default “Allow all” crawler preset adds no extra `robots.txt` lines. `/llms.txt` is served only when nothing else already provides one (a physical file, Plain permalinks, or another plugin such as Yoast). You can tick “Use iWorks.ie's instead” if you want this plugin to take over.
+Installing it with the default “Allow all” crawler preset adds no extra `robots.txt` lines unless “Discourage search engines” is on, in which case the plugin also asks the listed AI crawlers not to fetch.
+
+`/llms.txt` is served only when nothing else already provides one (a physical file, Plain permalinks, or another plugin such as Yoast). You can tick “Use iWorks.ie's instead” if you want this plugin to take over. A physical file in the site root still wins.
+
+ChatGPT-User, Claude-User and Perplexity-User fetch pages because a person asked, and those companies say robots.txt may not apply, so Block on those rows is weaker. Blocking Google-Extended does not keep a site out of Google’s AI Overviews, which use ordinary Googlebot. llms.txt is a community proposal and few AI companies say they read it.
 
 More free plugins and help from iWorks: https://iworks.ie/wp-tools/
 
@@ -32,11 +36,11 @@ More free plugins and help from iWorks: https://iworks.ie/wp-tools/
 
 = Does this lock AI tools out of my site? =
 
-No. `robots.txt` is a request. Well-behaved crawlers follow it; others may not. It does not remove content already collected.
+No. `robots.txt` is a request. Well-behaved crawlers follow it; others may not. It does not remove content already collected. ChatGPT-User, Claude-User and Perplexity-User may still fetch a page when a person asks.
 
 = Does installing it change robots.txt? =
 
-Not with the default “Allow all” preset. Extra `Disallow` lines are added only when you block crawlers.
+Not with the default “Allow all” preset, unless “Discourage search engines” is on. Extra `Disallow` lines are added when you block crawlers, and also when search engines are discouraged.
 
 = Does it contact any external service? =
 
@@ -48,10 +52,21 @@ The plugin warns you and does not serve a second copy unless you tick “Use iWo
 
 == Changelog ==
 
+= 1.0.1 =
+* Deactivating the plugin now 404s /llms.txt instead of serving the home page.
+* Removed the unused /llms-full.txt copy. A real full-text file is deferred.
+* When the plugin cannot serve /llms.txt, visitors get a 404 instead of the home page.
+* Site names and summaries keep real ampersands and quotes instead of HTML entities.
+* Only public post types can be listed. Sections can be reordered and keep their data after a remove-and-add.
+* robots.txt preview shows the full file. Claims about user-agent crawlers, Google-Extended and llms.txt are on the crawler screen.
+
 = 1.0.0 =
 * First release.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Fixes deactivation, 404s, HTML entities and the unused /llms-full.txt copy.
 
 = 1.0.0 =
 First release.
