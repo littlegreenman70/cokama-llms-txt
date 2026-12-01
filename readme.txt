@@ -24,7 +24,7 @@ Installing it with the default “Allow all” crawler preset adds no extra `rob
 
 ChatGPT-User, Claude-User and Perplexity-User fetch pages because a person asked, and those companies say robots.txt may not apply, so Block on those rows is weaker. Blocking Google-Extended does not keep a site out of Google’s AI Overviews, which use ordinary Googlebot. llms.txt is a community proposal and few AI companies say they read it.
 
-More free plugins and help from iWorks Ireland: https://iworks.ie/wp-tools/
+More free plugins and help from iWorks Ireland: https://cokama.com/tools/
 
 == Installation ==
 
@@ -62,6 +62,7 @@ The plugin warns you and does not serve a second copy unless you tick “Use Cok
 
 = 1.2.20 =
 * Renamed to Cokama llms.txt. Improved file path handling and output escaping.
+* Plugin links now point to cokama.com.
 * Extra paragraph keeps line breaks and is migrated only once.
 * Shortcodes are stripped from descriptions. Ordinary bracketed text is kept.
 * A static front page is not listed twice among top-level pages.
@@ -89,7 +90,7 @@ The plugin warns you and does not serve a second copy unless you tick “Use Cok
 == Upgrade Notice ==
 
 = 1.2.20 =
-Renamed to Cokama llms.txt. Improved file path handling and output escaping.
+Renamed to Cokama llms.txt. Improved file path handling and output escaping. Plugin links now point to cokama.com.
 
 = 1.2.19 =
 Version aligned with the rest of the Cokama suite. No functional changes.

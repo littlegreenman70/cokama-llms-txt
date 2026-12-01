@@ -21,7 +21,7 @@ msgstr ""
 
 #. Plugin URI of the plugin
 #: cokama-llms-txt.php
-msgid "https://iworks.ie/wp-tools/llms-txt/"
+msgid "https://cokama.com/tools/llms-txt/"
 msgstr ""
 
 #. Description of the plugin
@@ -37,11 +37,11 @@ msgstr ""
 
 #. Author URI of the plugin
 #: cokama-llms-txt.php
-msgid "https://iworks.ie/"
+msgid "https://cokama.com/"
 msgstr ""
 
 #: cokama-llms-txt.php:49
-msgid "Cokama llms.txt & AI Crawler Control is missing its vendor-prefixed library. Run composer install, or install the release zip from iworks.ie."
+msgid "Cokama llms.txt & AI Crawler Control is missing its vendor-prefixed library. Run composer install, or install the release zip from cokama.com."
 msgstr ""
 
 #. translators: 1: required PHP version, 2: current PHP version

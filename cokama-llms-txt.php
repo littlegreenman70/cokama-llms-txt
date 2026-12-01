@@ -1,13 +1,13 @@
 <?php
 /**
  * Plugin Name:       Cokama llms.txt
- * Plugin URI:        https://iworks.ie/wp-tools/llms-txt/
+ * Plugin URI:        https://cokama.com/tools/llms-txt/
  * Description:       Serves an /llms.txt file for AI tools and lets you choose which AI crawlers robots.txt allows.
  * Version:           1.2.20
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            iWorks Ireland
- * Author URI:        https://iworks.ie/
+ * Author URI:        https://cokama.com/
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       cokama-llms-txt
@@ -46,7 +46,7 @@ function cokama_ll_requirements_notice( $message ) {
  * @return string
  */
 function cokama_ll_missing_vendor_message() {
-	return __( 'Cokama llms.txt & AI Crawler Control is missing its vendor-prefixed library. Run composer install, or install the release zip from iworks.ie.', 'cokama-llms-txt' );
+	return __( 'Cokama llms.txt & AI Crawler Control is missing its vendor-prefixed library. Run composer install, or install the release zip from cokama.com.', 'cokama-llms-txt' );
 }
 
 if ( version_compare( PHP_VERSION, COKAMA_LL_MIN_PHP, '<' ) ) {

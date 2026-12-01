@@ -82,7 +82,7 @@ final class Plugin {
 				'description'   => __( 'Serves an /llms.txt file for AI tools and lets you choose which AI crawlers robots.txt allows.', 'cokama-llms-txt' ),
 				'icon'          => 'dashicons-media-text',
 				'tagline'       => __( 'robots.txt is a request, not a lock. Well-behaved crawlers follow it; others may not.', 'cokama-llms-txt' ),
-				'site_page_url' => 'https://iworks.ie/wp-tools/llms-txt/',
+				'site_page_url' => 'https://cokama.com/tools/llms-txt/',
 				'service_line'  => __( 'Not sure what AI tools should see? iWorks Ireland can set it up and keep it current for you →', 'cokama-llms-txt' ),
 			)
 		);
