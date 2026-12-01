@@ -45,6 +45,8 @@ final class CrawlersTest extends TestCase {
 		$this->assertSame( 'allow', $map['Claude-SearchBot'] );
 		$this->assertSame( 'allow', $map['Claude-User'] );
 		$this->assertSame( 'allow', $map['PerplexityBot'] );
+		$this->assertArrayHasKey( 'Perplexity-User', $map );
+		$this->assertSame( 'allow', $map['Perplexity-User'] );
 		$this->assertSame( 'allow', $map['Amazonbot'] );
 		$extra = Crawlers::extra_robots( array( 'crawlers' => $map ), '1' );
 		$this->assertStringContainsString( 'User-agent: GPTBot', $extra );
@@ -62,6 +64,17 @@ final class CrawlersTest extends TestCase {
 		$extra = Crawlers::extra_robots( array( 'crawlers' => $map ), '0' );
 		$this->assertStringContainsString( 'User-agent: GPTBot', $extra );
 		$this->assertStringContainsString( 'User-agent: ChatGPT-User', $extra );
+	}
+
+	/**
+	 * Perplexity-User is a documented crawler, listed next to PerplexityBot.
+	 *
+	 * @return void
+	 */
+	public function test_catalog_includes_perplexity_user() {
+		$catalog = Crawlers::catalog();
+		$this->assertArrayHasKey( 'Perplexity-User', $catalog );
+		$this->assertArrayHasKey( 'PerplexityBot', $catalog );
 	}
 
 	/**

@@ -76,6 +76,8 @@ final class Installer {
 	 * @return void
 	 */
 	public static function maybe_upgrade() {
+		Settings::defaults_if_missing();
+		Settings::upgrade_stored();
 		if ( (string) get_option( self::OPTION_VERSION, '' ) !== self::VERSION ) {
 			self::install_site();
 		}

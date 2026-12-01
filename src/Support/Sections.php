@@ -60,17 +60,22 @@ final class Sections {
 		if ( $max > 50 ) {
 			$max = 50;
 		}
+		$top_level = ! empty( $section['top_level_only'] ) && 'page' === $post_type;
+		$front_id  = 0;
+		if ( $top_level && 'page' === get_option( 'show_on_front' ) ) {
+			$front_id = (int) get_option( 'page_on_front' );
+		}
 		$args = array(
 			'post_type'              => $post_type,
 			'post_status'            => 'publish',
-			'posts_per_page'         => $max,
+			'posts_per_page'         => min( 200, max( $max * 10, $max ) ),
 			'has_password'           => false,
 			'ignore_sticky_posts'    => true,
 			'no_found_rows'          => true,
 			'update_post_meta_cache' => true,
 			'update_post_term_cache' => false,
 		);
-		if ( ! empty( $section['top_level_only'] ) && 'page' === $post_type ) {
+		if ( $top_level ) {
 			$args['post_parent'] = 0;
 			$args['orderby']     = 'menu_order title';
 			$args['order']       = 'ASC';
@@ -81,7 +86,7 @@ final class Sections {
 		$query = new \WP_Query( $args );
 		$items = array();
 		$home  = function_exists( 'home_url' ) ? home_url( '/' ) : '/';
-		if ( 'page' === $post_type && ! empty( $section['top_level_only'] ) ) {
+		if ( $top_level ) {
 			$items[] = array(
 				'url'         => $home,
 				'title'       => Settings::site_name() ? Settings::site_name() : 'Home',
@@ -89,6 +94,9 @@ final class Sections {
 			);
 		}
 		foreach ( $query->posts as $post ) {
+			if ( $front_id && (int) $post->ID === $front_id ) {
+				continue;
+			}
 			if ( $noindex && self::is_noindex( (int) $post->ID ) ) {
 				continue;
 			}
@@ -121,6 +129,19 @@ final class Sections {
 		if ( '1' === (string) $yoast ) {
 			return true;
 		}
+		if ( '2' === (string) $yoast ) {
+			return false;
+		}
+		$post = get_post( $post_id );
+		if ( $post ) {
+			$titles = get_option( 'wpseo_titles', array() );
+			if ( is_array( $titles ) ) {
+				$key = 'noindex-' . $post->post_type;
+				if ( ! empty( $titles[ $key ] ) ) {
+					return true;
+				}
+			}
+		}
 		$rank = get_post_meta( $post_id, 'rank_math_robots', true );
 		if ( is_array( $rank ) && in_array( 'noindex', $rank, true ) ) {
 			return true;
@@ -138,27 +159,95 @@ final class Sections {
 	 * @return string
 	 */
 	public static function short_description( $post ) {
-		$excerpt = self::plain_text( (string) $post->post_excerpt );
+		$excerpt = self::plain_text( self::strip_shortcode_markup( (string) $post->post_excerpt ) );
 		if ( '' !== $excerpt ) {
-			return $excerpt;
+			return self::cap_plain( $excerpt, 160 );
 		}
-		$text = self::plain_text( (string) $post->post_content );
+		$text = self::plain_text( self::strip_shortcode_markup( (string) $post->post_content ) );
 		if ( '' === $text ) {
 			return '';
 		}
 		if ( preg_match( '/^(.{1,180}?[.!?])(\s|$)/u', $text, $m ) ) {
-			return $m[1];
+			return self::cap_plain( $m[1], 160 );
 		}
-		return function_exists( 'mb_substr' ) ? (string) mb_substr( $text, 0, 160 ) : substr( $text, 0, 160 );
+		$cut = function_exists( 'mb_substr' ) ? (string) mb_substr( $text, 0, 160 ) : substr( $text, 0, 160 );
+		return self::cap_plain( is_string( $cut ) ? $cut : '', 160 );
 	}
 
 	/**
-	 * Strip tags and decode HTML entities.
+	 * Remove registered and unregistered shortcode tags. Keep ordinary bracketed text.
+	 *
+	 * @param string $text Text.
+	 * @return string
+	 */
+	public static function strip_shortcode_markup( $text ) {
+		$text = (string) $text;
+		if ( function_exists( 'strip_shortcodes' ) ) {
+			$text = strip_shortcodes( $text );
+		}
+		$stripped = preg_replace_callback(
+			'/\[(\/?)([A-Za-z][\w-]*)(\s[^\]]*)?\]/',
+			static function ( $m ) {
+				$tag        = $m[2];
+				$has_attrs  = isset( $m[3] ) && '' !== trim( $m[3] );
+				$is_close   = '/' === $m[1];
+				$has_sep    = false !== strpos( $tag, '-' ) || false !== strpos( $tag, '_' );
+				$all_lower  = strtolower( $tag ) === $tag;
+				$looks_like = $is_close || $has_attrs || $has_sep || $all_lower;
+				return $looks_like ? '' : $m[0];
+			},
+			$text
+		);
+		return is_string( $stripped ) ? $stripped : '';
+	}
+
+	/**
+	 * Decode HTML entities and keep line breaks. Do not collapse whitespace.
+	 *
+	 * @param string $text Text.
+	 * @return string
+	 */
+	public static function decode_entities_preserve_breaks( $text ) {
+		$text = str_replace( array( "\r\n", "\r" ), "\n", (string) $text );
+		return html_entity_decode( $text, ENT_QUOTES, 'UTF-8' );
+	}
+
+	/**
+	 * Truncate plain text at a word boundary.
+	 *
+	 * @param string $text Text.
+	 * @param int    $max  Maximum length.
+	 * @return string
+	 */
+	public static function cap_plain( $text, $max = 160 ) {
+		$text = trim( (string) $text );
+		if ( '' === $text ) {
+			return '';
+		}
+		$len = function_exists( 'mb_strlen' ) ? mb_strlen( $text ) : strlen( $text );
+		if ( $len <= $max ) {
+			return $text;
+		}
+		$cut = function_exists( 'mb_substr' ) ? mb_substr( $text, 0, $max ) : substr( $text, 0, $max );
+		$cut = is_string( $cut ) ? $cut : '';
+		if ( preg_match( '/^(.*)\s+\S*$/u', $cut, $m ) && '' !== trim( $m[1] ) ) {
+			$cut = rtrim( $m[1], " \t.,;:" );
+		}
+		return $cut . '…';
+	}
+
+	/**
+	 * Strip tags and decode HTML entities, keeping a space between block elements.
 	 *
 	 * @param string $text Text.
 	 * @return string
 	 */
 	public static function plain_text( $text ) {
+		$text = (string) $text;
+		$text = preg_replace( '/<\/(p|div|h[1-6]|li|blockquote|td|th|tr|section|article|header|footer|ul|ol)>/i', ' ', $text );
+		$text = is_string( $text ) ? $text : '';
+		$text = preg_replace( '/<(br|hr)\s*\/?>/i', ' ', $text );
+		$text = is_string( $text ) ? $text : '';
 		$text = wp_strip_all_tags( $text );
 		$text = html_entity_decode( $text, ENT_QUOTES, 'UTF-8' );
 		$text = preg_replace( '/\s+/', ' ', $text );

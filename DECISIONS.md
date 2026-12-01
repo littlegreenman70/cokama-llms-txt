@@ -16,5 +16,8 @@
 | 2026-11-30 | Remove `/llms-full.txt` in 1.0.1 | It was an exact copy of `/llms.txt`. A real full-text version (each item converted to plain Markdown with a size cap) is deferred to a later version. |
 | 2026-11-30 | Deactivation deletes `rewrite_rules` instead of flushing | Flushing while the plugin is still loaded writes the plugin’s rules back, so `/llms.txt` kept serving the home page. |
 | 2026-11-30 | “Use iWorks.ie's instead” wins over Rank Math | Rank Math is detected via `RANK_MATH_VERSION` and `rank_math_modules`. With the override on, `should_serve` is true and this plugin’s `template_redirect` callback at priority 0 sends `/llms.txt` and exits before a later Rank Math hook can run. Physical files and Plain permalinks still win. |
-| 2026-11-30 | Perplexity-User is documented, not added to the catalog | Adding a crawler would change robots.txt for Block all installs. The weaker-Block claim still names it. |
+| 2026-12-01 | Perplexity-User is in the catalog, not in training_ids | Perplexity documents it as a user-triggered fetch, like ChatGPT-User and Claude-User. It is not a training crawler. |
+| 2026-12-01 | Extra-text entity decode runs once and keeps line breaks | `plain_text()` collapsed the optional paragraph on every activation. Schema 1 migrates once. |
+| 2026-12-01 | AIOSEO and SEOPress conflict only when their llms.txt feature is on | Matching the Yoast and Rank Math checks. Active-only was a false positive. |
+| 2026-12-01 | Stay on plugin version 1.2.20 | DECISIONS-15 lockstep is all plugins at 1.2.20. This is still that unreleased PR. |
 | 2026-11-30 | Bump plugin and `Installer::VERSION` to 1.2.19 | Align with the suite. No functional changes. |

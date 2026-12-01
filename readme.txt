@@ -62,6 +62,15 @@ The plugin warns you and does not serve a second copy unless you tick “Use Cok
 
 = 1.2.20 =
 * Renamed to Cokama llms.txt. Improved file path handling and output escaping.
+* Extra paragraph keeps line breaks and is migrated only once.
+* Shortcodes are stripped from descriptions. Ordinary bracketed text is kept.
+* A static front page is not listed twice among top-level pages.
+* Enter in the crawler form saves the current choices instead of applying Allow all.
+* All in One SEO and SEOPress are conflicts only when they serve llms.txt.
+* Perplexity-User is listed with the other person-asked crawlers.
+* Noindex is applied before the max cap, including Yoast post-type noindex.
+* Descriptions keep spaces between blocks, truncate on words, and cap long excerpts.
+* Live preview is debounced and ignores stale responses. An expired session is 403 or a body of exactly -1.
 
 = 1.2.19 =
 * Version aligned with the rest of the Cokama suite. No functional changes.

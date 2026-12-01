@@ -4,6 +4,8 @@
 	var cfg = window.cokama_llAdmin || {};
 	var strings = cfg.strings || {};
 	var nextSectionIndex = 0;
+	var previewTimer = null;
+	var previewSeq = 0;
 
 	function showError(message) {
 		var el = document.getElementById('cokama-ll-error');
@@ -19,8 +21,18 @@
 		el.scrollIntoView({ behavior: 'smooth', block: 'start' });
 	}
 
+	function isExpiredSession(jqXHR) {
+		if (!jqXHR) {
+			return false;
+		}
+		if (jqXHR.status === 403) {
+			return true;
+		}
+		return typeof jqXHR.responseText === 'string' && jqXHR.responseText.trim() === '-1';
+	}
+
 	function failMessage(jqXHR, textStatus) {
-		if (jqXHR && (jqXHR.status === 403 || (jqXHR.responseText && jqXHR.responseText.indexOf('-1') !== -1))) {
+		if (isExpiredSession(jqXHR)) {
 			return strings.nonceFailed || strings.ajaxFailed;
 		}
 		if (jqXHR && jqXHR.status === 500) {
@@ -116,9 +128,12 @@
 			summary: form.summary ? form.summary.value : '',
 			extra: form.extra ? form.extra.value : '',
 			exclude_noindex: form.exclude_noindex ? form.exclude_noindex.checked : true,
-			use_cokama_llms: form.use_cokama_llms ? form.use_cokama_llms.checked : false,
 			sections: []
 		};
+		if (form.use_cokama_llms) {
+			data.use_cokama_llms = form.use_cokama_llms.checked;
+			data.use_cokama_llms_present = 1;
+		}
 		$(form)
 			.find('.cokama-ll-section')
 			.each(function () {
@@ -167,6 +182,12 @@
 		if (!cfg.ajaxUrl) {
 			return;
 		}
+		window.clearTimeout(previewTimer);
+		previewTimer = window.setTimeout(runPreview, 300);
+	}
+
+	function runPreview() {
+		var seq = ++previewSeq;
 		var llmsPre = document.getElementById('cokama-ll-llms-preview');
 		var robotsPre = document.getElementById('cokama-ll-robots-preview');
 		var payload = llmsPre ? payloadFromLlmsForm() : payloadFromRobotsForm();
@@ -181,6 +202,9 @@
 			}
 		})
 			.done(function (res) {
+				if (seq !== previewSeq) {
+					return;
+				}
 				if (!res || !res.success) {
 					showError((res && res.data && res.data.message) || strings.ajaxFailed || '');
 					return;
@@ -193,6 +217,9 @@
 				}
 			})
 			.fail(function (jqXHR, textStatus) {
+				if (seq !== previewSeq) {
+					return;
+				}
 				showError(failMessage(jqXHR, textStatus));
 			});
 	}

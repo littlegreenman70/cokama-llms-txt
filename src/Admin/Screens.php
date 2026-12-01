@@ -107,6 +107,7 @@ final class Screens {
 		}
 		echo ' /> ' . esc_html__( 'Exclude pages and posts marked noindex in Yoast or Rank Math (on by default).', 'cokama-llms-txt' ) . '</label></p>';
 		if ( $conflicts ) {
+			echo '<input type="hidden" name="use_cokama_llms_present" value="1" />';
 			echo '<p><label><input type="checkbox" name="use_cokama_llms" value="1"';
 			if ( ! empty( $s['use_cokama_llms'] ) ) {
 				echo ' checked="checked"';
@@ -237,6 +238,7 @@ final class Screens {
 		echo '<input type="hidden" name="action" value="cokama_ll_save" />';
 		echo '<input type="hidden" name="cokama_ll_tab" value="robots" />';
 		wp_nonce_field( 'cokama_ll_save' );
+		echo '<button type="submit" class="screen-reader-text" name="cokama_ll_save_robots" value="1">' . esc_html__( 'Save crawler rules', 'cokama-llms-txt' ) . '</button>';
 		echo '<p>';
 		foreach ( Crawlers::presets() as $id => $label ) {
 			if ( Crawlers::PRESET_CUSTOM === $id ) {
@@ -298,9 +300,11 @@ final class Screens {
 			$current['summary']         = isset( $_POST['summary'] ) ? wp_unslash( (string) $_POST['summary'] ) : $current['summary']; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 			$current['extra']           = isset( $_POST['extra'] ) ? wp_unslash( (string) $_POST['extra'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 			$current['exclude_noindex'] = ! empty( $_POST['exclude_noindex'] );
-			$current['use_cokama_llms'] = ! empty( $_POST['use_cokama_llms'] );
-			$sections                   = isset( $_POST['sections'] ) ? wp_unslash( $_POST['sections'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-			$current['sections']        = is_array( $sections ) ? $sections : $current['sections'];
+			if ( isset( $_POST['use_cokama_llms_present'] ) ) {
+				$current['use_cokama_llms'] = ! empty( $_POST['use_cokama_llms'] );
+			}
+			$sections            = isset( $_POST['sections'] ) ? wp_unslash( $_POST['sections'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+			$current['sections'] = is_array( $sections ) ? $sections : $current['sections'];
 		}
 		Settings::save( $current );
 		wp_safe_redirect( admin_url( 'admin.php?page=cokama-llms-txt&tab=' . $tab . '&saved=1' ) );

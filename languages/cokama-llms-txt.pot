@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-01T10:10:06+00:00\n"
+"POT-Creation-Date: 2026-12-01T11:33:07+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: cokama-llms-txt\n"
@@ -65,7 +65,7 @@ msgid "You cannot run this tool."
 msgstr ""
 
 #: src/Admin/Screens.php:54
-#: src/Admin/Screens.php:279
+#: src/Admin/Screens.php:281
 msgid "Sorry, you are not allowed to do that."
 msgstr ""
 
@@ -99,152 +99,153 @@ msgstr ""
 msgid "Exclude pages and posts marked noindex in Yoast or Rank Math (on by default)."
 msgstr ""
 
-#: src/Admin/Screens.php:114
+#: src/Admin/Screens.php:115
 msgid "Use Cokama's instead"
 msgstr ""
 
-#: src/Admin/Screens.php:116
+#: src/Admin/Screens.php:117
 msgid "Sections"
 msgstr ""
 
-#: src/Admin/Screens.php:122
+#: src/Admin/Screens.php:123
 msgid "Add section"
 msgstr ""
 
-#: src/Admin/Screens.php:123
+#: src/Admin/Screens.php:124
 msgid "Preview of llms.txt"
 msgstr ""
 
-#: src/Admin/Screens.php:126
+#: src/Admin/Screens.php:127
 msgid "View your llms.txt"
 msgstr ""
 
-#: src/Admin/Screens.php:128
+#: src/Admin/Screens.php:129
 msgid "This plugin is not serving /llms.txt yet (see the warnings above)."
 msgstr ""
 
-#: src/Admin/Screens.php:130
+#: src/Admin/Screens.php:131
 msgid "Save llms.txt"
 msgstr ""
 
-#: src/Admin/Screens.php:145
+#: src/Admin/Screens.php:146
 #: src/Plugin.php:154
 msgid "Move section up"
 msgstr ""
 
-#: src/Admin/Screens.php:146
+#: src/Admin/Screens.php:147
 #: src/Plugin.php:155
 msgid "Move section down"
 msgstr ""
 
-#: src/Admin/Screens.php:147
-#: src/Admin/Screens.php:209
+#: src/Admin/Screens.php:148
+#: src/Admin/Screens.php:210
 #: src/Plugin.php:150
 msgid "Remove"
 msgstr ""
 
-#: src/Admin/Screens.php:149
+#: src/Admin/Screens.php:150
 #: src/Plugin.php:144
 msgid "Section title"
 msgstr ""
 
-#: src/Admin/Screens.php:150
+#: src/Admin/Screens.php:151
 #: src/Plugin.php:145
 msgid "Source"
 msgstr ""
 
-#: src/Admin/Screens.php:155
+#: src/Admin/Screens.php:156
 #: src/Plugin.php:146
 msgid "From a post type"
 msgstr ""
 
-#: src/Admin/Screens.php:160
+#: src/Admin/Screens.php:161
 #: src/Plugin.php:147
 msgid "Manual links"
 msgstr ""
 
-#: src/Admin/Screens.php:162
+#: src/Admin/Screens.php:163
 #: src/Plugin.php:148
 msgid "Post type"
 msgstr ""
 
-#: src/Admin/Screens.php:187
+#: src/Admin/Screens.php:188
 #: src/Plugin.php:149
 msgid "Add link"
 msgstr ""
 
-#: src/Admin/Screens.php:204
+#: src/Admin/Screens.php:205
 #: src/Plugin.php:151
 msgid "Link URL"
 msgstr ""
 
-#: src/Admin/Screens.php:205
+#: src/Admin/Screens.php:206
 #: src/Plugin.php:152
 msgid "Link title"
 msgstr ""
 
-#: src/Admin/Screens.php:206
+#: src/Admin/Screens.php:207
 #: src/Plugin.php:153
 msgid "Link description"
 msgstr ""
 
-#: src/Admin/Screens.php:207
+#: src/Admin/Screens.php:208
 #: src/Plugin.php:156
 msgid "Move link up"
 msgstr ""
 
-#: src/Admin/Screens.php:208
+#: src/Admin/Screens.php:209
 #: src/Plugin.php:157
 msgid "Move link down"
 msgstr ""
 
-#: src/Admin/Screens.php:225
+#: src/Admin/Screens.php:226
 msgid "Well-behaved crawlers follow robots.txt; others may not. This does not remove content already collected. “Allow all” adds no extra robots.txt lines unless “Discourage search engines” is on, in which case this plugin also asks the listed AI crawlers not to fetch."
 msgstr ""
 
-#: src/Admin/Screens.php:226
+#: src/Admin/Screens.php:227
 msgid "ChatGPT-User, Claude-User and Perplexity-User fetch pages because a person asked, and those companies say robots.txt may not apply, so Block on those rows is weaker. Blocking Google-Extended does not keep a site out of Google’s AI Overviews, which use ordinary Googlebot. llms.txt is a community proposal and few AI companies say they read it."
 msgstr ""
 
-#: src/Admin/Screens.php:228
+#: src/Admin/Screens.php:229
 msgid "Search engines are discouraged on this site (Settings → Reading). AI crawlers are asked not to fetch either."
 msgstr ""
 
-#: src/Admin/Screens.php:231
+#: src/Admin/Screens.php:232
 msgid "A physical robots.txt file exists in the site root, so these rules will not appear on the live file."
 msgstr ""
 
-#: src/Admin/Screens.php:234
+#: src/Admin/Screens.php:235
 #: src/Support/Conflicts.php:46
 msgid "This site’s home URL is in a subdirectory. Crawlers only read /llms.txt and /robots.txt at the domain root, so these rules will not be seen."
 msgstr ""
 
-#: src/Admin/Screens.php:248
+#: src/Admin/Screens.php:241
+#: src/Admin/Screens.php:270
+msgid "Save crawler rules"
+msgstr ""
+
+#: src/Admin/Screens.php:250
 msgid "Crawler"
 msgstr ""
 
-#: src/Admin/Screens.php:248
+#: src/Admin/Screens.php:250
 msgid "Used for"
 msgstr ""
 
-#: src/Admin/Screens.php:248
+#: src/Admin/Screens.php:250
 msgid "Allow"
 msgstr ""
 
-#: src/Admin/Screens.php:248
+#: src/Admin/Screens.php:250
 msgid "Block"
 msgstr ""
 
-#: src/Admin/Screens.php:265
+#: src/Admin/Screens.php:267
 msgid "Preview of robots.txt"
 msgstr ""
 
-#: src/Admin/Screens.php:267
+#: src/Admin/Screens.php:269
 msgid "View the live robots.txt"
-msgstr ""
-
-#: src/Admin/Screens.php:268
-msgid "Save crawler rules"
 msgstr ""
 
 #: src/Plugin.php:77
@@ -334,37 +335,41 @@ msgid "Perplexity search crawler"
 msgstr ""
 
 #: src/Support/Crawlers.php:65
-msgid "Common Crawl, used to train many models"
+msgid "Perplexity fetching a page when a person asks"
 msgstr ""
 
 #: src/Support/Crawlers.php:69
-msgid "ByteDance training crawler"
+msgid "Common Crawl, used to train many models"
 msgstr ""
 
 #: src/Support/Crawlers.php:73
-msgid "Meta AI training crawler"
+msgid "ByteDance training crawler"
 msgstr ""
 
 #: src/Support/Crawlers.php:77
-msgid "Amazon search and training crawler"
+msgid "Meta AI training crawler"
 msgstr ""
 
 #: src/Support/Crawlers.php:81
+msgid "Amazon search and training crawler"
+msgstr ""
+
+#: src/Support/Crawlers.php:85
 msgid "Cohere training crawler"
 msgstr ""
 
-#: src/Support/Crawlers.php:111
+#: src/Support/Crawlers.php:115
 msgid "Allow all"
 msgstr ""
 
-#: src/Support/Crawlers.php:112
+#: src/Support/Crawlers.php:116
 msgid "Allow AI search but block training"
 msgstr ""
 
-#: src/Support/Crawlers.php:113
+#: src/Support/Crawlers.php:117
 msgid "Block all AI"
 msgstr ""
 
-#: src/Support/Crawlers.php:114
+#: src/Support/Crawlers.php:118
 msgid "Custom"
 msgstr ""

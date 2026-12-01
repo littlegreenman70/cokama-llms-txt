@@ -60,6 +60,10 @@ final class Crawlers {
 				'label'    => 'PerplexityBot',
 				'used_for' => __( 'Perplexity search crawler', 'cokama-llms-txt' ),
 			),
+			'Perplexity-User'    => array(
+				'label'    => 'Perplexity-User',
+				'used_for' => __( 'Perplexity fetching a page when a person asks', 'cokama-llms-txt' ),
+			),
 			'CCBot'              => array(
 				'label'    => 'CCBot',
 				'used_for' => __( 'Common Crawl, used to train many models', 'cokama-llms-txt' ),

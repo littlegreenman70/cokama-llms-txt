@@ -12,7 +12,8 @@ namespace Cokama\LlmsTxt\Support;
  */
 final class Settings {
 
-	const OPTION = 'cokama_ll_settings';
+	const OPTION         = 'cokama_ll_settings';
+	const SCHEMA_VERSION = 1;
 
 	/**
 	 * Default settings for a new install.
@@ -123,28 +124,26 @@ final class Settings {
 		if ( ! is_array( $stored ) ) {
 			return;
 		}
-		$changed = false;
+		if ( isset( $stored['schema'] ) && (int) $stored['schema'] >= self::SCHEMA_VERSION ) {
+			return;
+		}
 		if ( isset( $stored['summary'] ) && is_string( $stored['summary'] ) ) {
 			$decoded = Sections::plain_text( $stored['summary'] );
 			if ( $decoded !== $stored['summary'] ) {
 				$stored['summary'] = $decoded;
-				$changed           = true;
 			}
 		}
 		if ( isset( $stored['extra'] ) && is_string( $stored['extra'] ) ) {
-			$decoded = Sections::plain_text( $stored['extra'] );
+			$decoded = Sections::decode_entities_preserve_breaks( $stored['extra'] );
 			if ( $decoded !== $stored['extra'] ) {
 				$stored['extra'] = $decoded;
-				$changed         = true;
 			}
 		}
 		if ( array_key_exists( 'full_enabled', $stored ) ) {
 			unset( $stored['full_enabled'] );
-			$changed = true;
 		}
-		if ( $changed ) {
-			update_option( self::OPTION, $stored, false );
-		}
+		$stored['schema'] = self::SCHEMA_VERSION;
+		update_option( self::OPTION, $stored, false );
 	}
 
 	/**
@@ -185,8 +184,16 @@ final class Settings {
 		$out['summary']         = isset( $input['summary'] ) ? sanitize_text_field( (string) $input['summary'] ) : $d['summary'];
 		$out['extra']           = isset( $input['extra'] ) ? sanitize_textarea_field( (string) $input['extra'] ) : '';
 		$out['exclude_noindex'] = ! isset( $input['exclude_noindex'] ) ? true : ! empty( $input['exclude_noindex'] );
-		$out['use_cokama_llms'] = ! empty( $input['use_cokama_llms'] );
-		$preset                 = isset( $input['preset'] ) ? sanitize_key( (string) $input['preset'] ) : Crawlers::PRESET_ALLOW_ALL;
+		if ( array_key_exists( 'use_cokama_llms', $input ) || ! empty( $input['use_cokama_llms_present'] ) ) {
+			$out['use_cokama_llms'] = ! empty( $input['use_cokama_llms'] );
+		} else {
+			$stored                 = get_option( self::OPTION, array() );
+			$out['use_cokama_llms'] = is_array( $stored ) ? ! empty( $stored['use_cokama_llms'] ) : $d['use_cokama_llms'];
+		}
+		if ( isset( $input['schema'] ) ) {
+			$out['schema'] = max( 0, (int) $input['schema'] );
+		}
+		$preset = isset( $input['preset'] ) ? sanitize_key( (string) $input['preset'] ) : Crawlers::PRESET_ALLOW_ALL;
 		if ( ! isset( Crawlers::presets()[ $preset ] ) ) {
 			$preset = Crawlers::PRESET_ALLOW_ALL;
 		}

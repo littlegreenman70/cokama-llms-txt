@@ -142,10 +142,10 @@ final class Conflicts {
 				return 'Rank Math';
 			}
 		}
-		if ( defined( 'AIOSEO_VERSION' ) ) {
+		if ( defined( 'AIOSEO_VERSION' ) && self::aioseo_llms_enabled() ) {
 			return 'All in One SEO';
 		}
-		if ( defined( 'SEOPRESS_VERSION' ) ) {
+		if ( defined( 'SEOPRESS_VERSION' ) && self::seopress_llms_enabled() ) {
 			return 'SEOPress';
 		}
 		if ( self::plugin_is_active( 'website-llms-txt/website-llms-txt.php' ) || self::plugin_is_active( 'llms-txt/llms-txt.php' ) ) {
@@ -165,6 +165,47 @@ final class Conflicts {
 		}
 		$path = get_home_path();
 		return is_string( $path ) ? $path : ABSPATH;
+	}
+
+	/**
+	 * Whether All in One SEO is serving llms.txt.
+	 *
+	 * @return bool
+	 */
+	private static function aioseo_llms_enabled() {
+		$raw = get_option( 'aioseo_options', '' );
+		if ( is_string( $raw ) && '' !== $raw ) {
+			$opts = json_decode( $raw, true );
+		} elseif ( is_array( $raw ) ) {
+			$opts = $raw;
+		} else {
+			$opts = array();
+		}
+		if ( ! is_array( $opts ) ) {
+			return false;
+		}
+		return ! empty( $opts['sitemap']['llms']['enable'] );
+	}
+
+	/**
+	 * Whether SEOPress is serving llms.txt.
+	 *
+	 * @return bool
+	 */
+	private static function seopress_llms_enabled() {
+		$toggle = get_option( 'seopress_toggle', array() );
+		if ( is_array( $toggle ) && ! empty( $toggle['toggle-llms'] ) ) {
+			return true;
+		}
+		$pro = get_option( 'seopress_pro_option_name', array() );
+		if ( is_array( $pro ) ) {
+			foreach ( array( 'seopress_llms_enable', 'seopress_llms_txt_enable', 'seopress_llms' ) as $key ) {
+				if ( ! empty( $pro[ $key ] ) ) {
+					return true;
+				}
+			}
+		}
+		return false;
 	}
 
 	/**
