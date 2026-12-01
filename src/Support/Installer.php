@@ -13,7 +13,7 @@ namespace Cokama\LlmsTxt\Support;
 final class Installer {
 
 	const OPTION_VERSION = 'cokama_ll_db_version';
-	const VERSION        = '1.2.19';
+	const VERSION        = '1.2.20';
 
 	/**
 	 * Run install on every site when network-activated.

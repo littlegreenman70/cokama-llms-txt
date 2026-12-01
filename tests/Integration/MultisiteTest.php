@@ -44,7 +44,7 @@ final class MultisiteTest extends WP_UnitTestCase {
 		Installer::activate( true );
 		foreach ( $ids as $id ) {
 			switch_to_blog( (int) $id );
-			$this->assertSame( '1.2.19', (string) get_option( 'cokama_ll_db_version' ) );
+			$this->assertSame( '1.2.20', (string) get_option( 'cokama_ll_db_version' ) );
 			$this->assertNotFalse( get_option( 'cokama_ll_settings', false ) );
 			restore_current_blog();
 		}
