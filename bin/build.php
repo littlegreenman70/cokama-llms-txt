@@ -5,7 +5,7 @@
  * Assumes a full `composer install` (with dev) has already produced vendor-prefixed/
  * via Strauss. This script refreshes Strauss, builds the pot, then copies a clean tree.
  *
- * @package IWorksIE\LlmsTxt
+ * @package Cokama\LlmsTxt
  */
 
 $root = dirname( __DIR__ );
@@ -26,7 +26,7 @@ if ( 0 !== $code ) {
 	exit( $code );
 }
 
-$pot_cmd = 'wp i18n make-pot . languages/iworksie-llms-txt.pot --domain=iworksie-llms-txt --include=iworksie-llms-txt.php,uninstall.php,src,vendor-prefixed --exclude=vendor,build,tests,bin,.github,.wordpress-org 2>/dev/null';
+$pot_cmd = 'wp i18n make-pot . languages/cokama-llms-txt.pot --domain=cokama-llms-txt --include=cokama-llms-txt.php,uninstall.php,src,vendor-prefixed --exclude=vendor,build,tests,bin,.github,.wordpress-org 2>/dev/null';
 passthru( $pot_cmd, $pot_code );
 if ( 0 !== $pot_code ) {
 	fwrite( STDERR, "Warning: wp i18n make-pot failed (code {$pot_code}); continuing build.\n" );
@@ -45,8 +45,8 @@ if ( is_readable( $ignore_file ) ) {
 	}
 }
 
-$build_dir = $root . '/build/iworksie-llms-txt';
-$zip_path  = $root . '/build/iworksie-llms-txt.zip';
+$build_dir = $root . '/build/cokama-llms-txt';
+$zip_path  = $root . '/build/cokama-llms-txt.zip';
 
 if ( is_dir( $root . '/build' ) ) {
 	passthru( 'rm -rf ' . escapeshellarg( $root . '/build' ) );
@@ -64,7 +64,7 @@ foreach ( $iterator as $item ) {
 	if ( 0 === strpos( $rel, 'build/' ) || 'build' === $rel ) {
 		continue;
 	}
-	if ( iwiell_should_ignore( $rel, $distignore ) ) {
+	if ( cokama_ll_should_ignore( $rel, $distignore ) ) {
 		continue;
 	}
 	$dest = $build_dir . '/' . $rel;
@@ -96,7 +96,7 @@ foreach ( $zip_it as $file ) {
 		continue;
 	}
 	$path    = $file->getRealPath();
-	$rel_zip = 'iworksie-llms-txt/' . substr( $path, strlen( $build_dir ) + 1 );
+	$rel_zip = 'cokama-llms-txt/' . substr( $path, strlen( $build_dir ) + 1 );
 	$zip->addFile( $path, $rel_zip );
 }
 $zip->close();
@@ -111,7 +111,7 @@ echo "Zip {$zip_path}\n";
  * @param array<int,string> $patterns Patterns.
  * @return bool
  */
-function iwiell_should_ignore( $rel, array $patterns ) {
+function cokama_ll_should_ignore( $rel, array $patterns ) {
 	$parts = explode( '/', str_replace( '\\', '/', $rel ) );
 	$top   = $parts[0];
 	foreach ( $patterns as $pattern ) {

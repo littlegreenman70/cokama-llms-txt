@@ -1,4 +1,4 @@
-.iwiell-preview {
+.cokama-ll-preview {
 	background: #fff;
 	border: 1px solid #c3c4c7;
 	padding: 12px;
@@ -6,22 +6,22 @@
 	max-height: 28em;
 	white-space: pre-wrap;
 }
-.iwiell-section {
+.cokama-ll-section {
 	border: 1px solid #dcdcde;
 	padding: 8px 12px;
 	margin: 0 0 12px;
 	background: #fff;
 }
-.iwiell-section-toolbar,
-.iwiell-link p {
+.cokama-ll-section-toolbar,
+.cokama-ll-link p {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 8px;
 	align-items: center;
 }
-.iwiell-link {
+.cokama-ll-link {
 	margin: 0 0 8px;
 }
-#iwiell-error[hidden] {
+#cokama-ll-error[hidden] {
 	display: none !important;
 }

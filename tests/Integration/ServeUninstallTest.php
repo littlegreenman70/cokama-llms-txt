@@ -2,21 +2,21 @@
 /**
  * Serve llms.txt, exclude private/noindex, and run uninstall.php.
  *
- * @package IWorksIE\LlmsTxt
+ * @package Cokama\LlmsTxt
  */
 
-namespace IWorksIE\LlmsTxt\Tests\Integration;
+namespace Cokama\LlmsTxt\Tests\Integration;
 
-use IWorksIE\LlmsTxt\Support\Crawlers;
-use IWorksIE\LlmsTxt\Support\Installer;
-use IWorksIE\LlmsTxt\Support\Rewrite;
-use IWorksIE\LlmsTxt\Support\Sections;
-use IWorksIE\LlmsTxt\Support\Settings;
+use Cokama\LlmsTxt\Support\Crawlers;
+use Cokama\LlmsTxt\Support\Installer;
+use Cokama\LlmsTxt\Support\Rewrite;
+use Cokama\LlmsTxt\Support\Sections;
+use Cokama\LlmsTxt\Support\Settings;
 use WP_UnitTestCase;
 
 /**
- * @covers \IWorksIE\LlmsTxt\Support\Rewrite
- * @covers \IWorksIE\LlmsTxt\Support\Installer
+ * @covers \Cokama\LlmsTxt\Support\Rewrite
+ * @covers \Cokama\LlmsTxt\Support\Installer
  */
 final class ServeUninstallTest extends WP_UnitTestCase {
 
@@ -27,7 +27,7 @@ final class ServeUninstallTest extends WP_UnitTestCase {
 	 */
 	public function test_content_excludes_private_password_and_noindex() {
 		Installer::activate( false );
-		$this->assertSame( '1.2.19', (string) get_option( 'iwiell_db_version' ) );
+		$this->assertSame( '1.2.19', (string) get_option( 'cokama_ll_db_version' ) );
 
 		self::factory()->post->create(
 			array(
@@ -88,17 +88,17 @@ final class ServeUninstallTest extends WP_UnitTestCase {
 	 */
 	public function test_uninstall_php_removes_options_and_transients() {
 		Installer::activate( false );
-		update_option( 'iwiell_settings', array( 'summary' => 'keep-me-not' ) );
-		update_option( 'iwiell_db_version', '1.2.19' );
-		set_transient( 'iwiell_llms_body', 'cached-body', 60 );
+		update_option( 'cokama_ll_settings', array( 'summary' => 'keep-me-not' ) );
+		update_option( 'cokama_ll_db_version', '1.2.19' );
+		set_transient( 'cokama_ll_llms_body', 'cached-body', 60 );
 
 		if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
-			define( 'WP_UNINSTALL_PLUGIN', 'iworksie-llms-txt/iworksie-llms-txt.php' );
+			define( 'WP_UNINSTALL_PLUGIN', 'cokama-llms-txt/cokama-llms-txt.php' );
 		}
 		include dirname( __DIR__, 2 ) . '/uninstall.php';
 
-		$this->assertFalse( get_option( 'iwiell_settings', false ) );
-		$this->assertFalse( get_option( 'iwiell_db_version', false ) );
-		$this->assertFalse( get_transient( 'iwiell_llms_body' ) );
+		$this->assertFalse( get_option( 'cokama_ll_settings', false ) );
+		$this->assertFalse( get_option( 'cokama_ll_db_version', false ) );
+		$this->assertFalse( get_transient( 'cokama_ll_llms_body' ) );
 	}
 }

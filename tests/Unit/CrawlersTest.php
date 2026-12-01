@@ -2,16 +2,16 @@
 /**
  * Presets and robots.txt extras.
  *
- * @package IWorksIE\LlmsTxt
+ * @package Cokama\LlmsTxt
  */
 
-namespace IWorksIE\LlmsTxt\Tests\Unit;
+namespace Cokama\LlmsTxt\Tests\Unit;
 
-use IWorksIE\LlmsTxt\Support\Crawlers;
+use Cokama\LlmsTxt\Support\Crawlers;
 use PHPUnit\Framework\TestCase;
 
 /**
- * @covers \IWorksIE\LlmsTxt\Support\Crawlers
+ * @covers \Cokama\LlmsTxt\Support\Crawlers
  */
 final class CrawlersTest extends TestCase {
 

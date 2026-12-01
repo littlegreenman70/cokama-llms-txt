@@ -2,18 +2,18 @@
 /**
  * Virtual /llms.txt serving, 404s when the plugin must not answer, and body cache.
  *
- * @package IWorksIE\LlmsTxt
+ * @package Cokama\LlmsTxt
  */
 
-namespace IWorksIE\LlmsTxt\Support;
+namespace Cokama\LlmsTxt\Support;
 
 /**
  * Registers the rewrite rule and serves or 404s /llms.txt.
  */
 final class Rewrite {
 
-	const QUERY_VAR = 'iwiell_file';
-	const CACHE_KEY = 'iwiell_llms_body';
+	const QUERY_VAR = 'cokama_ll_file';
+	const CACHE_KEY = 'cokama_ll_llms_body';
 	const CACHE_TTL = 3600;
 
 	/**

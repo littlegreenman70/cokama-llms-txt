@@ -2,16 +2,16 @@
 /**
  * Live preview of llms.txt and robots.txt from unsaved form values.
  *
- * @package IWorksIE\LlmsTxt
+ * @package Cokama\LlmsTxt
  */
 
-namespace IWorksIE\LlmsTxt\Admin;
+namespace Cokama\LlmsTxt\Admin;
 
-use IWorksIE\LlmsTxt\Support\Crawlers;
-use IWorksIE\LlmsTxt\Support\Renderer;
-use IWorksIE\LlmsTxt\Support\Sections;
-use IWorksIE\LlmsTxt\Support\Settings;
-use IWorksIE\LlmsTxt\Vendor\IWorksIE\Core\Core;
+use Cokama\LlmsTxt\Support\Crawlers;
+use Cokama\LlmsTxt\Support\Renderer;
+use Cokama\LlmsTxt\Support\Sections;
+use Cokama\LlmsTxt\Support\Settings;
+use Cokama\LlmsTxt\Vendor\Cokama\Core\Core;
 
 /**
  * AJAX preview handler.
@@ -40,7 +40,7 @@ final class Ajax {
 	 * @return void
 	 */
 	public function hooks() {
-		add_action( 'wp_ajax_iwiell_preview', array( $this, 'preview' ) );
+		add_action( 'wp_ajax_cokama_ll_preview', array( $this, 'preview' ) );
 	}
 
 	/**
@@ -50,12 +50,12 @@ final class Ajax {
 	 */
 	public function preview() {
 		$nonce = isset( $_REQUEST['nonce'] ) ? sanitize_text_field( wp_unslash( (string) $_REQUEST['nonce'] ) ) : '';
-		if ( ! wp_verify_nonce( $nonce, 'iwiell_preview' ) ) {
+		if ( ! wp_verify_nonce( $nonce, 'cokama_ll_preview' ) ) {
 			wp_die( '-1', '', array( 'response' => 403 ) );
 		}
 		$cap = (string) $this->core->config( 'capability' );
 		if ( ! current_user_can( $cap ? $cap : 'manage_options' ) ) {
-			wp_die( esc_html__( 'You cannot run this tool.', 'iworksie-llms-txt' ), '', array( 'response' => 403 ) );
+			wp_die( esc_html__( 'You cannot run this tool.', 'cokama-llms-txt' ), '', array( 'response' => 403 ) );
 		}
 		$raw      = isset( $_POST['payload'] ) ? wp_unslash( $_POST['payload'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 		$decoded  = is_string( $raw ) ? json_decode( $raw, true ) : array();

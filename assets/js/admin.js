@@ -1,12 +1,12 @@
 (function ($) {
 	'use strict';
 
-	var cfg = window.iwiellAdmin || {};
+	var cfg = window.cokama_llAdmin || {};
 	var strings = cfg.strings || {};
 	var nextSectionIndex = 0;
 
 	function showError(message) {
-		var el = document.getElementById('iwiell-error');
+		var el = document.getElementById('cokama-ll-error');
 		if (!el) {
 			return;
 		}
@@ -54,7 +54,7 @@
 
 	function seedCounters() {
 		var maxSection = -1;
-		$('#iwiell-sections .iwiell-section').each(function () {
+		$('#cokama-ll-sections .cokama-ll-section').each(function () {
 			var $s = $(this);
 			var linkMax = -1;
 			$s.find('[name]').each(function () {
@@ -89,14 +89,14 @@
 	}
 
 	function renumberFields() {
-		$('#iwiell-sections .iwiell-section').each(function (si) {
+		$('#cokama-ll-sections .cokama-ll-section').each(function (si) {
 			$(this)
 				.find('[name]')
 				.each(function () {
 					this.name = this.name.replace(/^sections\[\d+\]/, 'sections[' + si + ']');
 				});
 			$(this)
-				.find('.iwiell-link')
+				.find('.cokama-ll-link')
 				.each(function (li) {
 					$(this)
 						.find('[name]')
@@ -108,7 +108,7 @@
 	}
 
 	function payloadFromLlmsForm() {
-		var form = document.getElementById('iwiell-llms-form');
+		var form = document.getElementById('cokama-ll-llms-form');
 		if (!form) {
 			return {};
 		}
@@ -116,15 +116,15 @@
 			summary: form.summary ? form.summary.value : '',
 			extra: form.extra ? form.extra.value : '',
 			exclude_noindex: form.exclude_noindex ? form.exclude_noindex.checked : true,
-			use_iworks_llms: form.use_iworks_llms ? form.use_iworks_llms.checked : false,
+			use_cokama_llms: form.use_cokama_llms ? form.use_cokama_llms.checked : false,
 			sections: []
 		};
 		$(form)
-			.find('.iwiell-section')
+			.find('.cokama-ll-section')
 			.each(function () {
 				var $s = $(this);
 				var items = [];
-				$s.find('.iwiell-link').each(function () {
+				$s.find('.cokama-ll-link').each(function () {
 					var $link = $(this);
 					items.push({
 						url: $link.find('input[type="url"]').val() || '',
@@ -146,7 +146,7 @@
 	}
 
 	function payloadFromRobotsForm() {
-		var form = document.getElementById('iwiell-robots-form');
+		var form = document.getElementById('cokama-ll-robots-form');
 		var crawlers = {};
 		if (!form) {
 			return { preset: 'custom', crawlers: crawlers };
@@ -167,15 +167,15 @@
 		if (!cfg.ajaxUrl) {
 			return;
 		}
-		var llmsPre = document.getElementById('iwiell-llms-preview');
-		var robotsPre = document.getElementById('iwiell-robots-preview');
+		var llmsPre = document.getElementById('cokama-ll-llms-preview');
+		var robotsPre = document.getElementById('cokama-ll-robots-preview');
 		var payload = llmsPre ? payloadFromLlmsForm() : payloadFromRobotsForm();
 		$.ajax({
 			url: cfg.ajaxUrl,
 			method: 'POST',
 			timeout: 20000,
 			data: {
-				action: 'iwiell_preview',
+				action: 'cokama_ll_preview',
 				nonce: cfg.nonce,
 				payload: JSON.stringify(payload)
 			}
@@ -199,15 +199,15 @@
 
 	function sectionHtml(i) {
 		return (
-			'<div class="iwiell-section">' +
-			'<p class="iwiell-section-toolbar">' +
-			'<button type="button" class="button iwiell-section-up">' +
+			'<div class="cokama-ll-section">' +
+			'<p class="cokama-ll-section-toolbar">' +
+			'<button type="button" class="button cokama-ll-section-up">' +
 			escapeHtml(strings.moveSectionUp || 'Move section up') +
 			'</button> ' +
-			'<button type="button" class="button iwiell-section-down">' +
+			'<button type="button" class="button cokama-ll-section-down">' +
 			escapeHtml(strings.moveSectionDown || 'Move section down') +
 			'</button> ' +
-			'<button type="button" class="button-link iwiell-remove-section">' +
+			'<button type="button" class="button-link cokama-ll-remove-section">' +
 			escapeHtml(strings.remove || 'Remove') +
 			'</button></p>' +
 			'<p><label>' +
@@ -241,8 +241,8 @@
 			'<input type="hidden" name="sections[' +
 			i +
 			'][max]" value="20" />' +
-			'<div class="iwiell-links"></div>' +
-			'<p><button type="button" class="button-link iwiell-add-link">' +
+			'<div class="cokama-ll-links"></div>' +
+			'<p><button type="button" class="button-link cokama-ll-add-link">' +
 			escapeHtml(strings.addLink || 'Add link') +
 			'</button></p></div>'
 		);
@@ -250,7 +250,7 @@
 
 	function linkHtml(i, j) {
 		return (
-			'<div class="iwiell-link"><p>' +
+			'<div class="cokama-ll-link"><p>' +
 			'<label>' +
 			escapeHtml(strings.linkUrl || 'Link URL') +
 			' <input type="url" name="sections[' +
@@ -272,13 +272,13 @@
 			'][items][' +
 			j +
 			'][description]" /></label> ' +
-			'<button type="button" class="button iwiell-link-up">' +
+			'<button type="button" class="button cokama-ll-link-up">' +
 			escapeHtml(strings.moveLinkUp || 'Move link up') +
 			'</button> ' +
-			'<button type="button" class="button iwiell-link-down">' +
+			'<button type="button" class="button cokama-ll-link-down">' +
 			escapeHtml(strings.moveLinkDown || 'Move link down') +
 			'</button> ' +
-			'<button type="button" class="button-link iwiell-remove-link">' +
+			'<button type="button" class="button-link cokama-ll-remove-link">' +
 			escapeHtml(strings.remove || 'Remove') +
 			'</button></p></div>'
 		);
@@ -286,57 +286,57 @@
 
 	$(function () {
 		seedCounters();
-		$('#iwiell-llms-form').on('change input', 'input, textarea, select', function () {
+		$('#cokama-ll-llms-form').on('change input', 'input, textarea, select', function () {
 			refreshPreview();
 		});
-		$('#iwiell-llms-form').on('submit', function () {
+		$('#cokama-ll-llms-form').on('submit', function () {
 			renumberFields();
 		});
-		$('#iwiell-robots-form').on('change', 'input', function () {
+		$('#cokama-ll-robots-form').on('change', 'input', function () {
 			refreshPreview();
 		});
-		$('#iwiell-add-section').on('click', function () {
+		$('#cokama-ll-add-section').on('click', function () {
 			var i = nextSectionIndex;
 			nextSectionIndex += 1;
 			var $html = $(sectionHtml(i));
 			$html.data('nextLink', 0);
-			$('#iwiell-sections').append($html);
+			$('#cokama-ll-sections').append($html);
 			refreshPreview();
 		});
-		$('#iwiell-sections').on('click', '.iwiell-remove-section', function () {
-			$(this).closest('.iwiell-section').remove();
+		$('#cokama-ll-sections').on('click', '.cokama-ll-remove-section', function () {
+			$(this).closest('.cokama-ll-section').remove();
 			refreshPreview();
 		});
-		$('#iwiell-sections').on('click', '.iwiell-section-up', function () {
-			var $s = $(this).closest('.iwiell-section');
-			$s.prev('.iwiell-section').before($s);
+		$('#cokama-ll-sections').on('click', '.cokama-ll-section-up', function () {
+			var $s = $(this).closest('.cokama-ll-section');
+			$s.prev('.cokama-ll-section').before($s);
 			refreshPreview();
 		});
-		$('#iwiell-sections').on('click', '.iwiell-section-down', function () {
-			var $s = $(this).closest('.iwiell-section');
-			$s.next('.iwiell-section').after($s);
+		$('#cokama-ll-sections').on('click', '.cokama-ll-section-down', function () {
+			var $s = $(this).closest('.cokama-ll-section');
+			$s.next('.cokama-ll-section').after($s);
 			refreshPreview();
 		});
-		$('#iwiell-sections').on('click', '.iwiell-add-link', function () {
-			var $s = $(this).closest('.iwiell-section');
+		$('#cokama-ll-sections').on('click', '.cokama-ll-add-link', function () {
+			var $s = $(this).closest('.cokama-ll-section');
 			var iMatch = ($s.find('[name^="sections["]').first().attr('name') || '').match(/^sections\[(\d+)\]/);
 			var i = iMatch ? iMatch[1] : '0';
 			var j = nextLinkIndex($s);
-			$s.find('.iwiell-links').append(linkHtml(i, j));
+			$s.find('.cokama-ll-links').append(linkHtml(i, j));
 			refreshPreview();
 		});
-		$('#iwiell-sections').on('click', '.iwiell-remove-link', function () {
-			$(this).closest('.iwiell-link').remove();
+		$('#cokama-ll-sections').on('click', '.cokama-ll-remove-link', function () {
+			$(this).closest('.cokama-ll-link').remove();
 			refreshPreview();
 		});
-		$('#iwiell-sections').on('click', '.iwiell-link-up', function () {
-			var $l = $(this).closest('.iwiell-link');
-			$l.prev('.iwiell-link').before($l);
+		$('#cokama-ll-sections').on('click', '.cokama-ll-link-up', function () {
+			var $l = $(this).closest('.cokama-ll-link');
+			$l.prev('.cokama-ll-link').before($l);
 			refreshPreview();
 		});
-		$('#iwiell-sections').on('click', '.iwiell-link-down', function () {
-			var $l = $(this).closest('.iwiell-link');
-			$l.next('.iwiell-link').after($l);
+		$('#cokama-ll-sections').on('click', '.cokama-ll-link-down', function () {
+			var $l = $(this).closest('.cokama-ll-link');
+			$l.next('.cokama-ll-link').after($l);
 			refreshPreview();
 		});
 	});

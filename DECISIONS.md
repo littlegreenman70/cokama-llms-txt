@@ -2,6 +2,7 @@
 
 | Date (Europe/Dublin) | Decision | Reason |
 |----------------------|----------|--------|
+| 2026-12-01 | Rename to Cokama llms.txt 1.2.20 (`cokama-llms-txt`). | wordpress.org pending review: iWorks.ie overlaps another publisher. |
 | 2026-11-29 | Prefix `iwiell` / `IWIELL`, namespace `IWorksIE\LlmsTxt` | Prompt 12. |
 | 2026-11-29 | Allow-all preset writes no extra robots.txt lines | Installing must change nothing on robots.txt. |
 | 2026-11-29 | Do not serve `/llms.txt` when a physical file, Plain permalinks, or another plugin (Yoast `enable_llms_txt`) already provides one | Default in the original spec. Offer “Use iWorks.ie's instead”. A physical file still wins. |

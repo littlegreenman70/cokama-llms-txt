@@ -2,19 +2,19 @@
 /**
  * Nonce and capability checks on save and preview.
  *
- * @package IWorksIE\LlmsTxt
+ * @package Cokama\LlmsTxt
  */
 
-namespace IWorksIE\LlmsTxt\Tests\Integration;
+namespace Cokama\LlmsTxt\Tests\Integration;
 
-use IWorksIE\LlmsTxt\Admin\Ajax;
-use IWorksIE\LlmsTxt\Admin\Screens;
-use IWorksIE\LlmsTxt\Plugin;
+use Cokama\LlmsTxt\Admin\Ajax;
+use Cokama\LlmsTxt\Admin\Screens;
+use Cokama\LlmsTxt\Plugin;
 use WP_UnitTestCase;
 
 /**
- * @covers \IWorksIE\LlmsTxt\Admin\Screens
- * @covers \IWorksIE\LlmsTxt\Admin\Ajax
+ * @covers \Cokama\LlmsTxt\Admin\Screens
+ * @covers \Cokama\LlmsTxt\Admin\Ajax
  */
 final class SavePreviewAuthTest extends WP_UnitTestCase {
 
@@ -27,7 +27,7 @@ final class SavePreviewAuthTest extends WP_UnitTestCase {
 		Plugin::instance()->boot();
 		$user = self::factory()->user->create( array( 'role' => 'subscriber' ) );
 		wp_set_current_user( $user );
-		$_POST['_wpnonce'] = wp_create_nonce( 'iwiell_save' );
+		$_POST['_wpnonce'] = wp_create_nonce( 'cokama_ll_save' );
 		$this->expectException( 'WPDieException' );
 		( new Screens( Plugin::instance()->core() ) )->save();
 	}
@@ -70,7 +70,7 @@ final class SavePreviewAuthTest extends WP_UnitTestCase {
 		Plugin::instance()->boot();
 		$user = self::factory()->user->create( array( 'role' => 'subscriber' ) );
 		wp_set_current_user( $user );
-		$nonce             = wp_create_nonce( 'iwiell_preview' );
+		$nonce             = wp_create_nonce( 'cokama_ll_preview' );
 		$_REQUEST['nonce'] = $nonce;
 		$_POST['nonce']    = $nonce;
 		$this->expectException( 'WPDieException' );

@@ -2,17 +2,17 @@
 /**
  * Stored settings. Allow-all crawlers add no extra robots.txt lines until the user chooses.
  *
- * @package IWorksIE\LlmsTxt
+ * @package Cokama\LlmsTxt
  */
 
-namespace IWorksIE\LlmsTxt\Support;
+namespace Cokama\LlmsTxt\Support;
 
 /**
  * Reads, sanitizes and upgrades plugin options.
  */
 final class Settings {
 
-	const OPTION = 'iwiell_settings';
+	const OPTION = 'cokama_ll_settings';
 
 	/**
 	 * Default settings for a new install.
@@ -28,7 +28,7 @@ final class Settings {
 			'summary'         => self::tagline(),
 			'extra'           => '',
 			'exclude_noindex' => true,
-			'use_iworks_llms' => false,
+			'use_cokama_llms' => false,
 			'preset'          => Crawlers::PRESET_ALLOW_ALL,
 			'crawlers'        => $crawlers,
 			'sections'        => array(
@@ -185,7 +185,7 @@ final class Settings {
 		$out['summary']         = isset( $input['summary'] ) ? sanitize_text_field( (string) $input['summary'] ) : $d['summary'];
 		$out['extra']           = isset( $input['extra'] ) ? sanitize_textarea_field( (string) $input['extra'] ) : '';
 		$out['exclude_noindex'] = ! isset( $input['exclude_noindex'] ) ? true : ! empty( $input['exclude_noindex'] );
-		$out['use_iworks_llms'] = ! empty( $input['use_iworks_llms'] );
+		$out['use_cokama_llms'] = ! empty( $input['use_cokama_llms'] );
 		$preset                 = isset( $input['preset'] ) ? sanitize_key( (string) $input['preset'] ) : Crawlers::PRESET_ALLOW_ALL;
 		if ( ! isset( Crawlers::presets()[ $preset ] ) ) {
 			$preset = Crawlers::PRESET_ALLOW_ALL;

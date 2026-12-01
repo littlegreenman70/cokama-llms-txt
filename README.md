@@ -1,4 +1,4 @@
-# iWorks.ie llms.txt & AI Crawler Control
+# Cokama llms.txt & AI Crawler Control
 
 Serves an /llms.txt file for AI tools and lets the site owner choose which AI crawlers robots.txt allows. robots.txt is a request, not a lock.
 
@@ -17,7 +17,7 @@ composer install
 composer lint
 composer analyse
 composer test:unit
-bin/install-wp-tests.sh iworks_tests_ll root '' 127.0.0.1 latest
+bin/install-wp-tests.sh cokama_tests_ll root '' 127.0.0.1 latest
 composer test:integration
 composer build
 ```

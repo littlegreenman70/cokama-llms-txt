@@ -2,22 +2,22 @@
 /**
  * Settings sanitization, entities, post types and conflict matrix.
  *
- * @package IWorksIE\LlmsTxt
+ * @package Cokama\LlmsTxt
  */
 
-namespace IWorksIE\LlmsTxt\Tests\Integration;
+namespace Cokama\LlmsTxt\Tests\Integration;
 
-use IWorksIE\LlmsTxt\Support\Conflicts;
-use IWorksIE\LlmsTxt\Support\Crawlers;
-use IWorksIE\LlmsTxt\Support\Installer;
-use IWorksIE\LlmsTxt\Support\Rewrite;
-use IWorksIE\LlmsTxt\Support\Sections;
-use IWorksIE\LlmsTxt\Support\Settings;
+use Cokama\LlmsTxt\Support\Conflicts;
+use Cokama\LlmsTxt\Support\Crawlers;
+use Cokama\LlmsTxt\Support\Installer;
+use Cokama\LlmsTxt\Support\Rewrite;
+use Cokama\LlmsTxt\Support\Sections;
+use Cokama\LlmsTxt\Support\Settings;
 use WP_UnitTestCase;
 
 /**
- * @covers \IWorksIE\LlmsTxt\Support\Settings
- * @covers \IWorksIE\LlmsTxt\Support\Conflicts
+ * @covers \Cokama\LlmsTxt\Support\Settings
+ * @covers \Cokama\LlmsTxt\Support\Conflicts
  */
 final class SettingsConflictsTest extends WP_UnitTestCase {
 
@@ -82,7 +82,7 @@ final class SettingsConflictsTest extends WP_UnitTestCase {
 	 */
 	public function test_upgrade_decodes_saved_entities() {
 		update_option(
-			'iwiell_settings',
+			'cokama_ll_settings',
 			array(
 				'summary'      => 'Smith &amp; Sons&rsquo; Shop',
 				'extra'        => 'We&rsquo;re &quot;the best&quot; &amp; cheapest',
@@ -90,7 +90,7 @@ final class SettingsConflictsTest extends WP_UnitTestCase {
 			)
 		);
 		Settings::upgrade_stored();
-		$stored = get_option( 'iwiell_settings' );
+		$stored = get_option( 'cokama_ll_settings' );
 		$this->assertSame( 'Smith & Sons’ Shop', $stored['summary'] );
 		$this->assertSame( 'We’re "the best" & cheapest', $stored['extra'] );
 		$this->assertArrayNotHasKey( 'full_enabled', $stored );
@@ -104,7 +104,7 @@ final class SettingsConflictsTest extends WP_UnitTestCase {
 	public function test_entities_not_escaped_in_llms_txt() {
 		update_option( 'blogname', 'Smith & Sons’ Shop' );
 		update_option( 'blogdescription', 'We’re "the best" & cheapest' );
-		delete_option( 'iwiell_settings' );
+		delete_option( 'cokama_ll_settings' );
 		Installer::activate( false );
 		$body = Rewrite::content( Settings::get() );
 		$this->assertStringContainsString( 'Smith & Sons’ Shop', $body );
@@ -126,21 +126,21 @@ final class SettingsConflictsTest extends WP_UnitTestCase {
 
 		$this->set_permalink_structure( '' );
 		$this->assertFalse( Conflicts::should_serve( $settings ) );
-		$settings['use_iworks_llms'] = true;
+		$settings['use_cokama_llms'] = true;
 		$this->assertFalse( Conflicts::should_serve( $settings ) );
 
 		$this->set_permalink_structure( '/%postname%/' );
-		$settings['use_iworks_llms'] = false;
+		$settings['use_cokama_llms'] = false;
 		$path                        = ( function_exists( 'get_home_path' ) ? get_home_path() : ABSPATH ) . 'llms.txt';
 		file_put_contents( $path, 'physical' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
 		$this->assertFalse( Conflicts::should_serve( $settings ) );
-		$settings['use_iworks_llms'] = true;
+		$settings['use_cokama_llms'] = true;
 		$this->assertFalse( Conflicts::should_serve( $settings ) );
 		unlink( $path );
 	}
 
 	/**
-	 * “Use iWorks.ie's instead” wins over a simulated Rank Math llms.txt module.
+	 * “Use Cokama's instead” wins over a simulated Rank Math llms.txt module.
 	 *
 	 * @return void
 	 */
@@ -151,11 +151,11 @@ final class SettingsConflictsTest extends WP_UnitTestCase {
 		update_option( 'rank_math_modules', array( 'llms-txt' ) );
 		$this->set_permalink_structure( '/%postname%/' );
 		$settings                    = Settings::defaults();
-		$settings['use_iworks_llms'] = false;
+		$settings['use_cokama_llms'] = false;
 		$this->assertSame( 'Rank Math', Conflicts::other_plugin() );
 		$this->assertFalse( Conflicts::should_serve( $settings ) );
 
-		$settings['use_iworks_llms'] = true;
+		$settings['use_cokama_llms'] = true;
 		$this->assertTrue( Conflicts::should_serve( $settings ) );
 		$this->assertSame( 0, has_action( 'template_redirect', array( Rewrite::class, 'maybe_serve' ) ) );
 	}

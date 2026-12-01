@@ -1,16 +1,16 @@
 <?php
 /**
- * Uninstall cleanup for iWorks.ie llms.txt & AI Crawler Control.
+ * Uninstall cleanup for Cokama llms.txt & AI Crawler Control.
  *
- * @package IWorksIE\LlmsTxt
+ * @package Cokama\LlmsTxt
  */
 
 defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 
-$iwiell_installer = __DIR__ . '/src/Support/Installer.php';
-if ( is_readable( $iwiell_installer ) ) {
-	require_once $iwiell_installer;
-	if ( class_exists( '\IWorksIE\LlmsTxt\Support\Installer' ) ) {
-		\IWorksIE\LlmsTxt\Support\Installer::uninstall();
+$cokama_ll_installer = __DIR__ . '/src/Support/Installer.php';
+if ( is_readable( $cokama_ll_installer ) ) {
+	require_once $cokama_ll_installer;
+	if ( class_exists( '\Cokama\LlmsTxt\Support\Installer' ) ) {
+		\Cokama\LlmsTxt\Support\Installer::uninstall();
 	}
 }

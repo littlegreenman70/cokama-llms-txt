@@ -2,19 +2,19 @@
 /**
  * HTTP serving, 404s, deactivation and canonical skip.
  *
- * @package IWorksIE\LlmsTxt
+ * @package Cokama\LlmsTxt
  */
 
-namespace IWorksIE\LlmsTxt\Tests\Integration;
+namespace Cokama\LlmsTxt\Tests\Integration;
 
-use IWorksIE\LlmsTxt\Support\Conflicts;
-use IWorksIE\LlmsTxt\Support\Installer;
-use IWorksIE\LlmsTxt\Support\Rewrite;
-use IWorksIE\LlmsTxt\Support\Settings;
+use Cokama\LlmsTxt\Support\Conflicts;
+use Cokama\LlmsTxt\Support\Installer;
+use Cokama\LlmsTxt\Support\Rewrite;
+use Cokama\LlmsTxt\Support\Settings;
 use WP_UnitTestCase;
 
 /**
- * @covers \IWorksIE\LlmsTxt\Support\Rewrite
+ * @covers \Cokama\LlmsTxt\Support\Rewrite
  */
 final class HttpServeTest extends WP_UnitTestCase {
 

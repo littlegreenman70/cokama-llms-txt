@@ -2,10 +2,10 @@
 /**
  * Known AI crawlers, presets, and robots.txt extra lines.
  *
- * @package IWorksIE\LlmsTxt
+ * @package Cokama\LlmsTxt
  */
 
-namespace IWorksIE\LlmsTxt\Support;
+namespace Cokama\LlmsTxt\Support;
 
 /**
  * Crawler catalog and robots.txt extras.
@@ -26,59 +26,59 @@ final class Crawlers {
 		return array(
 			'GPTBot'             => array(
 				'label'    => 'GPTBot',
-				'used_for' => __( 'OpenAI training crawler', 'iworksie-llms-txt' ),
+				'used_for' => __( 'OpenAI training crawler', 'cokama-llms-txt' ),
 			),
 			'OAI-SearchBot'      => array(
 				'label'    => 'OAI-SearchBot',
-				'used_for' => __( 'OpenAI search indexing', 'iworksie-llms-txt' ),
+				'used_for' => __( 'OpenAI search indexing', 'cokama-llms-txt' ),
 			),
 			'ChatGPT-User'       => array(
 				'label'    => 'ChatGPT-User',
-				'used_for' => __( 'ChatGPT fetching a page when a person asks', 'iworksie-llms-txt' ),
+				'used_for' => __( 'ChatGPT fetching a page when a person asks', 'cokama-llms-txt' ),
 			),
 			'ClaudeBot'          => array(
 				'label'    => 'ClaudeBot',
-				'used_for' => __( 'Anthropic training crawler', 'iworksie-llms-txt' ),
+				'used_for' => __( 'Anthropic training crawler', 'cokama-llms-txt' ),
 			),
 			'Claude-SearchBot'   => array(
 				'label'    => 'Claude-SearchBot',
-				'used_for' => __( 'Anthropic search indexing', 'iworksie-llms-txt' ),
+				'used_for' => __( 'Anthropic search indexing', 'cokama-llms-txt' ),
 			),
 			'Claude-User'        => array(
 				'label'    => 'Claude-User',
-				'used_for' => __( 'Claude fetching a page when a person asks', 'iworksie-llms-txt' ),
+				'used_for' => __( 'Claude fetching a page when a person asks', 'cokama-llms-txt' ),
 			),
 			'Google-Extended'    => array(
 				'label'    => 'Google-Extended',
-				'used_for' => __( 'Google Gemini / Vertex training', 'iworksie-llms-txt' ),
+				'used_for' => __( 'Google Gemini / Vertex training', 'cokama-llms-txt' ),
 			),
 			'Applebot-Extended'  => array(
 				'label'    => 'Applebot-Extended',
-				'used_for' => __( 'Apple Intelligence training', 'iworksie-llms-txt' ),
+				'used_for' => __( 'Apple Intelligence training', 'cokama-llms-txt' ),
 			),
 			'PerplexityBot'      => array(
 				'label'    => 'PerplexityBot',
-				'used_for' => __( 'Perplexity search crawler', 'iworksie-llms-txt' ),
+				'used_for' => __( 'Perplexity search crawler', 'cokama-llms-txt' ),
 			),
 			'CCBot'              => array(
 				'label'    => 'CCBot',
-				'used_for' => __( 'Common Crawl, used to train many models', 'iworksie-llms-txt' ),
+				'used_for' => __( 'Common Crawl, used to train many models', 'cokama-llms-txt' ),
 			),
 			'Bytespider'         => array(
 				'label'    => 'Bytespider',
-				'used_for' => __( 'ByteDance training crawler', 'iworksie-llms-txt' ),
+				'used_for' => __( 'ByteDance training crawler', 'cokama-llms-txt' ),
 			),
 			'meta-externalagent' => array(
 				'label'    => 'meta-externalagent',
-				'used_for' => __( 'Meta AI training crawler', 'iworksie-llms-txt' ),
+				'used_for' => __( 'Meta AI training crawler', 'cokama-llms-txt' ),
 			),
 			'Amazonbot'          => array(
 				'label'    => 'Amazonbot',
-				'used_for' => __( 'Amazon search and training crawler', 'iworksie-llms-txt' ),
+				'used_for' => __( 'Amazon search and training crawler', 'cokama-llms-txt' ),
 			),
 			'cohere-ai'          => array(
 				'label'    => 'cohere-ai',
-				'used_for' => __( 'Cohere training crawler', 'iworksie-llms-txt' ),
+				'used_for' => __( 'Cohere training crawler', 'cokama-llms-txt' ),
 			),
 		);
 	}
@@ -108,10 +108,10 @@ final class Crawlers {
 	 */
 	public static function presets() {
 		return array(
-			self::PRESET_ALLOW_ALL      => __( 'Allow all', 'iworksie-llms-txt' ),
-			self::PRESET_BLOCK_TRAINING => __( 'Allow AI search but block training', 'iworksie-llms-txt' ),
-			self::PRESET_BLOCK_ALL      => __( 'Block all AI', 'iworksie-llms-txt' ),
-			self::PRESET_CUSTOM         => __( 'Custom', 'iworksie-llms-txt' ),
+			self::PRESET_ALLOW_ALL      => __( 'Allow all', 'cokama-llms-txt' ),
+			self::PRESET_BLOCK_TRAINING => __( 'Allow AI search but block training', 'cokama-llms-txt' ),
+			self::PRESET_BLOCK_ALL      => __( 'Block all AI', 'cokama-llms-txt' ),
+			self::PRESET_CUSTOM         => __( 'Custom', 'cokama-llms-txt' ),
 		);
 	}
 
@@ -175,7 +175,7 @@ final class Crawlers {
 		if ( '0' === (string) $blog_public ) {
 			$lines   = array();
 			$lines[] = '';
-			$lines[] = '# iWorks.ie llms.txt: search engines are discouraged on this site, so AI crawlers are asked not to fetch.';
+			$lines[] = '# Cokama llms.txt: search engines are discouraged on this site, so AI crawlers are asked not to fetch.';
 			foreach ( array_keys( self::catalog() ) as $id ) {
 				$lines[] = 'User-agent: ' . $id;
 				$lines[] = 'Disallow: /';
@@ -193,7 +193,7 @@ final class Crawlers {
 		}
 		$lines   = array();
 		$lines[] = '';
-		$lines[] = '# iWorks.ie llms.txt: well-behaved crawlers follow robots.txt; others may not. This does not remove content already collected.';
+		$lines[] = '# Cokama llms.txt: well-behaved crawlers follow robots.txt; others may not. This does not remove content already collected.';
 		foreach ( $blocked as $id ) {
 			$lines[] = 'User-agent: ' . $id;
 			$lines[] = 'Disallow: /';

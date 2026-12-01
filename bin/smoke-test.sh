@@ -12,7 +12,7 @@ BUILD="$(cd "${2:?built plugin dir}" && pwd)"
 CORE="${3:-}"
 WPCLI_PHAR="${WPCLI_PHAR:-$(dirname "$0")/wp-cli.phar}"
 
-NAME="iwiell-smoke-$$"
+NAME="cokama-ll-smoke-$$"
 NET="${NAME}-net"
 DB="${NAME}-db"
 WP="${NAME}-wp"
@@ -62,13 +62,13 @@ wp core install --url=http://localhost --title=Smoke --admin_user=smokeadmin --a
 WPV="$(wp core version)"
 echo "   WordPress $WPV, PHP $PHPV"
 
-docker cp "$BUILD" "$WP:/var/www/html/wp-content/plugins/iworksie-llms-txt"
+docker cp "$BUILD" "$WP:/var/www/html/wp-content/plugins/cokama-llms-txt"
 docker exec "$WP" chown -R www-data:www-data /var/www/html/wp-content/plugins
 
-if wp plugin activate iworksie-llms-txt >/dev/null; then pass "activates"; else fail "activate"; fi
-if [ "$(wp plugin get iworksie-llms-txt --field=version)" = "1.2.19" ]; then pass "version 1.2.19"; else fail "version"; fi
+if wp plugin activate cokama-llms-txt >/dev/null; then pass "activates"; else fail "activate"; fi
+if [ "$(wp plugin get cokama-llms-txt --field=version)" = "1.2.19" ]; then pass "version 1.2.19"; else fail "version"; fi
 
-if [ "$(wp option get iwiell_db_version)" = "1.2.19" ]; then pass "writes version option only"; else fail "version option"; fi
+if [ "$(wp option get cokama_ll_db_version)" = "1.2.19" ]; then pass "writes version option only"; else fail "version option"; fi
 BEFORE="$(wp eval 'echo implode(",", array(home_url(), site_url()));')"
 AFTER="$(wp eval 'echo implode(",", array(home_url(), site_url()));')"
 if [ "$BEFORE" = "$AFTER" ]; then pass "home and site URL unchanged"; else fail "URLs changed"; fi
@@ -80,24 +80,24 @@ C=(curl -sS --resolve "localhost:80:$IP" -b "$WORK/jar" -c "$WORK/jar")
 docker exec "$WP" rm -f /var/www/html/.maintenance
 wp option delete auto_updater.lock >/dev/null 2>&1 || true
 
-code="$("${C[@]}" -o "$WORK/page.html" -w '%{http_code}' 'http://localhost/wp-admin/admin.php?page=iworksie-llms-txt')"
-if [ "$code" = "200" ] && grep -q "llms.txt" "$WORK/page.html" && grep -q "More free plugins from iWorks" "$WORK/page.html"; then
+code="$("${C[@]}" -o "$WORK/page.html" -w '%{http_code}' 'http://localhost/wp-admin/admin.php?page=cokama-llms-txt')"
+if [ "$code" = "200" ] && grep -q "llms.txt" "$WORK/page.html" && grep -q "More free Cokama plugins by iWorks Ireland" "$WORK/page.html"; then
 	pass "renders admin screen"
 else
 	fail "admin screen (HTTP $code)"
 fi
 
 docker exec "$WP" sh -c 'cat /tmp/wp-debug.log 2>/dev/null || true' > "$WORK/debug.log"
-if grep -E 'iworksie-llms-txt|iwiell' "$WORK/debug.log" > "$WORK/ours.log"; then
+if grep -E 'cokama-llms-txt|cokama_ll' "$WORK/debug.log" > "$WORK/ours.log"; then
 	fail "PHP notices from this plugin:"
 	head -20 "$WORK/ours.log"
 else
 	pass "no PHP notices from this plugin"
 fi
 
-wp plugin deactivate iworksie-llms-txt >/dev/null
-wp plugin uninstall iworksie-llms-txt >/dev/null
-LEFT="$(wp option list --search='iwiell*' --format=count)"
+wp plugin deactivate cokama-llms-txt >/dev/null
+wp plugin uninstall cokama-llms-txt >/dev/null
+LEFT="$(wp option list --search='cokama_ll*' --format=count)"
 if [ "$LEFT" = "0" ]; then pass "uninstall removes options"; else fail "uninstall leftover options=$LEFT"; fi
 
 echo "   Result: $FAILS failure(s)"

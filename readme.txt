@@ -1,10 +1,10 @@
-=== iWorks.ie llms.txt & AI Crawler Control ===
+=== Cokama llms.txt ===
 Contributors: littlegreenman
 Tags: llms.txt, robots.txt, ai, crawler, seo
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.19
+Stable tag: 1.2.20
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Serves an /llms.txt file for AI tools and lets you choose which AI crawlers robo
 
 == Description ==
 
-iWorks.ie llms.txt & AI Crawler Control serves `/llms.txt` through WordPress (no file written to disk) and lets you Allow or Block known AI crawlers in `robots.txt`.
+Cokama llms.txt & AI Crawler Control serves `/llms.txt` through WordPress (no file written to disk) and lets you Allow or Block known AI crawlers in `robots.txt`.
 
 **Nothing locked, no Pro version.** The full tool is in this plugin.
 
@@ -20,17 +20,17 @@ iWorks.ie llms.txt & AI Crawler Control serves `/llms.txt` through WordPress (no
 
 Installing it with the default “Allow all” crawler preset adds no extra `robots.txt` lines unless “Discourage search engines” is on, in which case the plugin also asks the listed AI crawlers not to fetch.
 
-`/llms.txt` is served only when nothing else already provides one (a physical file, Plain permalinks, or another plugin such as Yoast). You can tick “Use iWorks.ie's instead” if you want this plugin to take over. A physical file in the site root still wins.
+`/llms.txt` is served only when nothing else already provides one (a physical file, Plain permalinks, or another plugin such as Yoast). You can tick “Use Cokama's instead” if you want this plugin to take over. A physical file in the site root still wins.
 
 ChatGPT-User, Claude-User and Perplexity-User fetch pages because a person asked, and those companies say robots.txt may not apply, so Block on those rows is weaker. Blocking Google-Extended does not keep a site out of Google’s AI Overviews, which use ordinary Googlebot. llms.txt is a community proposal and few AI companies say they read it.
 
-More free plugins and help from iWorks: https://iworks.ie/wp-tools/
+More free plugins and help from iWorks Ireland: https://iworks.ie/wp-tools/
 
 == Installation ==
 
 1. Upload the plugin zip, or copy the folder to `wp-content/plugins/`.
-2. Activate **iWorks.ie llms.txt & AI Crawler Control**.
-3. Open **iWorks Tools → llms.txt**, review the preview, save, then choose crawler rules if you want them.
+2. Activate **Cokama llms.txt & AI Crawler Control**.
+3. Open **Cokama Tools → llms.txt**, review the preview, save, then choose crawler rules if you want them.
 
 == Frequently Asked Questions ==
 
@@ -48,7 +48,7 @@ No. It only reads and serves your own site.
 
 = What if Yoast or a physical llms.txt file is already there? =
 
-The plugin warns you and does not serve a second copy unless you tick “Use iWorks.ie's instead”. A physical file in the site root still wins, because WordPress cannot change a file on disk.
+The plugin warns you and does not serve a second copy unless you tick “Use Cokama's instead”. A physical file in the site root still wins, because WordPress cannot change a file on disk.
 
 == Screenshots ==
 
@@ -60,8 +60,11 @@ The plugin warns you and does not serve a second copy unless you tick “Use iWo
 
 == Changelog ==
 
+= 1.2.20 =
+* Renamed to Cokama llms.txt. Improved file path handling and output escaping.
+
 = 1.2.19 =
-* Version aligned with the rest of the iWorks.ie suite. No functional changes.
+* Version aligned with the rest of the Cokama suite. No functional changes.
 
 = 1.0.1 =
 * Deactivating the plugin now 404s /llms.txt instead of serving the home page.
@@ -76,8 +79,11 @@ The plugin warns you and does not serve a second copy unless you tick “Use iWo
 
 == Upgrade Notice ==
 
+= 1.2.20 =
+Renamed to Cokama llms.txt. Improved file path handling and output escaping.
+
 = 1.2.19 =
-Version aligned with the rest of the iWorks.ie suite. No functional changes.
+Version aligned with the rest of the Cokama suite. No functional changes.
 
 = 1.0.1 =
 Fixes deactivation, 404s, HTML entities and the unused /llms-full.txt copy.

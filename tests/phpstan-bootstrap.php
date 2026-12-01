@@ -2,31 +2,31 @@
 /**
  * PHPStan bootstrap stubs.
  *
- * @package IWorksIE\LlmsTxt
+ * @package Cokama\LlmsTxt
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	define( 'ABSPATH', '/tmp/wordpress/' );
 }
-if ( ! defined( 'IWIELL_VERSION' ) ) {
-	define( 'IWIELL_VERSION', '1.2.19' );
+if ( ! defined( 'COKAMA_LL_VERSION' ) ) {
+	define( 'COKAMA_LL_VERSION', '1.2.20' );
 }
-if ( ! defined( 'IWIELL_FILE' ) ) {
-	define( 'IWIELL_FILE', '/tmp/iworksie-llms-txt/iworksie-llms-txt.php' );
+if ( ! defined( 'COKAMA_LL_FILE' ) ) {
+	define( 'COKAMA_LL_FILE', '/tmp/cokama-llms-txt/cokama-llms-txt.php' );
 }
-if ( ! defined( 'IWIELL_PATH' ) ) {
-	define( 'IWIELL_PATH', '/tmp/iworksie-llms-txt/' );
+if ( ! defined( 'COKAMA_LL_PATH' ) ) {
+	define( 'COKAMA_LL_PATH', '/tmp/cokama-llms-txt/' );
 }
-if ( ! defined( 'IWIELL_URL' ) ) {
-	define( 'IWIELL_URL', 'https://example.com/wp-content/plugins/iworksie-llms-txt/' );
+if ( ! defined( 'COKAMA_LL_URL' ) ) {
+	define( 'COKAMA_LL_URL', 'https://example.com/wp-content/plugins/cokama-llms-txt/' );
 }
-if ( ! defined( 'IWIELL_MIN_PHP' ) ) {
-	define( 'IWIELL_MIN_PHP', '7.4' );
+if ( ! defined( 'COKAMA_LL_MIN_PHP' ) ) {
+	define( 'COKAMA_LL_MIN_PHP', '7.4' );
 }
-if ( ! defined( 'IWIELL_MIN_WP' ) ) {
-	define( 'IWIELL_MIN_WP', '6.5' );
+if ( ! defined( 'COKAMA_LL_MIN_WP' ) ) {
+	define( 'COKAMA_LL_MIN_WP', '6.5' );
 }
 
-if ( ! class_exists( '\IWorksIE\LlmsTxt\Vendor\IWorksIE\Core\Core' ) && is_readable( dirname( __DIR__ ) . '/vendor-prefixed/autoload.php' ) ) {
+if ( ! class_exists( '\Cokama\LlmsTxt\Vendor\Cokama\Core\Core' ) && is_readable( dirname( __DIR__ ) . '/vendor-prefixed/autoload.php' ) ) {
 	require_once dirname( __DIR__ ) . '/vendor-prefixed/autoload.php';
 }

@@ -2,10 +2,10 @@
 /**
  * Resolve sections into public items. Never include private or password-protected content.
  *
- * @package IWorksIE\LlmsTxt
+ * @package Cokama\LlmsTxt
  */
 
-namespace IWorksIE\LlmsTxt\Support;
+namespace Cokama\LlmsTxt\Support;
 
 /**
  * Builds the list of links for each llms.txt section.

@@ -2,17 +2,17 @@
 /**
  * Activation, upgrade and uninstall for each site on a network.
  *
- * @package IWorksIE\LlmsTxt
+ * @package Cokama\LlmsTxt
  */
 
-namespace IWorksIE\LlmsTxt\Support;
+namespace Cokama\LlmsTxt\Support;
 
 /**
  * Installs default settings and drops rewrite rules so WordPress rebuilds them.
  */
 final class Installer {
 
-	const OPTION_VERSION = 'iwiell_db_version';
+	const OPTION_VERSION = 'cokama_ll_db_version';
 	const VERSION        = '1.2.19';
 
 	/**
@@ -130,10 +130,10 @@ final class Installer {
 	 */
 	private static function uninstall_site() {
 		global $wpdb;
-		delete_option( 'iwiell_settings' );
+		delete_option( 'cokama_ll_settings' );
 		delete_option( self::OPTION_VERSION );
-		delete_transient( 'iwiell_llms_body' );
-		$prefix  = 'iwiell_';
+		delete_transient( 'cokama_ll_llms_body' );
+		$prefix  = 'cokama_ll_';
 		$options = $wpdb->get_col( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
 			$wpdb->prepare(
 				"SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s",
@@ -176,7 +176,7 @@ final class Installer {
 		if ( ! is_multisite() ) {
 			return;
 		}
-		$prefix       = 'iwiell_';
+		$prefix       = 'cokama_ll_';
 		$site_options = $wpdb->get_col( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
 			$wpdb->prepare(
 				"SELECT meta_key FROM {$wpdb->sitemeta} WHERE meta_key LIKE %s",

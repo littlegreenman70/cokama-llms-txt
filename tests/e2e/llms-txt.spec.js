@@ -8,7 +8,7 @@ const path = require('path');
 
 const SCREEN_DIR = path.join(
 	process.env.HOME || '',
-	'Downloads/iworks-new-plugins/screens/iworksie-llms-txt/1.0.1'
+	'Downloads/iworks-new-plugins/screens/cokama-llms-txt/1.0.1'
 );
 
 async function login(page) {
@@ -33,32 +33,32 @@ async function snap(page, name) {
 test('build sections preview save fetch crawler robots', async ({ page }) => {
 	test.setTimeout(120000);
 	await login(page);
-	await page.goto('https://www.iworks.new/wp-admin/admin.php?page=iworksie-llms-txt');
+	await page.goto('https://www.iworks.new/wp-admin/admin.php?page=cokama-llms-txt');
 	await expect(page.locator('h1')).toContainText('llms.txt');
 
-	const titles = page.locator('.iwiell-section input[name$="[title]"]');
+	const titles = page.locator('.cokama-ll-section input[name$="[title]"]');
 	while ((await titles.count()) < 3) {
-		await page.click('#iwiell-add-section');
+		await page.click('#cokama-ll-add-section');
 	}
 	await titles.nth(0).fill('First section');
 	await titles.nth(1).fill('Middle section');
 	await titles.nth(2).fill('Third section');
-	await page.locator('.iwiell-section').nth(1).locator('.iwiell-remove-section').click();
-	await page.click('#iwiell-add-section');
-	await page.locator('.iwiell-section').last().locator('input[name$="[title]"]').fill('Added section');
-	await page.locator('.iwiell-section').last().locator('.iwiell-add-link').click();
-	await page.locator('.iwiell-link input[type="url"]').last().fill('https://www.iworks.new/about/');
-	await page.locator('.iwiell-link input[name$="[title]"]').last().fill('About');
-	await page.click('#iwiell-llms-form .button-primary');
+	await page.locator('.cokama-ll-section').nth(1).locator('.cokama-ll-remove-section').click();
+	await page.click('#cokama-ll-add-section');
+	await page.locator('.cokama-ll-section').last().locator('input[name$="[title]"]').fill('Added section');
+	await page.locator('.cokama-ll-section').last().locator('.cokama-ll-add-link').click();
+	await page.locator('.cokama-ll-link input[type="url"]').last().fill('https://www.iworks.new/about/');
+	await page.locator('.cokama-ll-link input[name$="[title]"]').last().fill('About');
+	await page.click('#cokama-ll-llms-form .button-primary');
 	await expect(page.locator('.notice-success')).toContainText('Settings saved.');
-	await expect(page.locator('.iwiell-section input[name$="[title]"]')).toHaveCount(3);
-	await expect(page.locator('.iwiell-section input[name$="[title]"]').nth(0)).toHaveValue('First section');
-	await expect(page.locator('.iwiell-section input[name$="[title]"]').nth(1)).toHaveValue('Third section');
-	await expect(page.locator('.iwiell-section input[name$="[title]"]').nth(2)).toHaveValue('Added section');
+	await expect(page.locator('.cokama-ll-section input[name$="[title]"]')).toHaveCount(3);
+	await expect(page.locator('.cokama-ll-section input[name$="[title]"]').nth(0)).toHaveValue('First section');
+	await expect(page.locator('.cokama-ll-section input[name$="[title]"]').nth(1)).toHaveValue('Third section');
+	await expect(page.locator('.cokama-ll-section input[name$="[title]"]').nth(2)).toHaveValue('Added section');
 	await snap(page, '01-sections-saved.png');
 
-	await page.locator('.iwiell-section').last().locator('.iwiell-section-up').click();
-	await page.click('#iwiell-llms-form .button-primary');
+	await page.locator('.cokama-ll-section').last().locator('.cokama-ll-section-up').click();
+	await page.click('#cokama-ll-llms-form .button-primary');
 	await expect(page.locator('.notice-success')).toContainText('Settings saved.');
 	await snap(page, '02-reordered.png');
 
@@ -69,8 +69,8 @@ test('build sections preview save fetch crawler robots', async ({ page }) => {
 	expect(llmsBody).toContain('Added section');
 	expect(llmsBody).toContain('About');
 
-	await page.goto('https://www.iworks.new/wp-admin/admin.php?page=iworksie-llms-txt&tab=robots');
-	await expect(page.locator('#iwiell-robots-preview')).toContainText('User-agent: *');
+	await page.goto('https://www.iworks.new/wp-admin/admin.php?page=cokama-llms-txt&tab=robots');
+	await expect(page.locator('#cokama-ll-robots-preview')).toContainText('User-agent: *');
 	await snap(page, '03-robots-preview.png');
 	await page.click('button[name="preset"][value="block_training"]');
 	await expect(page.locator('.notice-success')).toContainText('Settings saved.');

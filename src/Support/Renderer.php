@@ -2,10 +2,10 @@
 /**
  * Render llms.txt as Markdown from settings, site name and resolved sections.
  *
- * @package IWorksIE\LlmsTxt
+ * @package Cokama\LlmsTxt
  */
 
-namespace IWorksIE\LlmsTxt\Support;
+namespace Cokama\LlmsTxt\Support;
 
 /**
  * Pure Markdown renderer for /llms.txt.

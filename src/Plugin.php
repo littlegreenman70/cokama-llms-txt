@@ -2,18 +2,18 @@
 /**
  * Plugin bootstrap: rewrite, crawlers, admin screens and assets.
  *
- * @package IWorksIE\LlmsTxt
+ * @package Cokama\LlmsTxt
  */
 
-namespace IWorksIE\LlmsTxt;
+namespace Cokama\LlmsTxt;
 
-use IWorksIE\LlmsTxt\Admin\Ajax;
-use IWorksIE\LlmsTxt\Admin\Screens;
-use IWorksIE\LlmsTxt\Support\Crawlers;
-use IWorksIE\LlmsTxt\Support\Installer;
-use IWorksIE\LlmsTxt\Support\Rewrite;
-use IWorksIE\LlmsTxt\Support\Settings;
-use IWorksIE\LlmsTxt\Vendor\IWorksIE\Core\Core;
+use Cokama\LlmsTxt\Admin\Ajax;
+use Cokama\LlmsTxt\Admin\Screens;
+use Cokama\LlmsTxt\Support\Crawlers;
+use Cokama\LlmsTxt\Support\Installer;
+use Cokama\LlmsTxt\Support\Rewrite;
+use Cokama\LlmsTxt\Support\Settings;
+use Cokama\LlmsTxt\Vendor\Cokama\Core\Core;
 
 /**
  * Singleton plugin entry.
@@ -71,28 +71,28 @@ final class Plugin {
 
 		$this->core = Core::boot(
 			array(
-				'plugin_file'   => IWIELL_FILE,
-				'slug'          => 'iworksie-llms-txt',
-				'prefix'        => 'iwiell',
-				'name'          => __( 'llms.txt & AI Crawler Control', 'iworksie-llms-txt' ),
-				'version'       => IWIELL_VERSION,
-				'text_domain'   => 'iworksie-llms-txt',
+				'plugin_file'   => COKAMA_LL_FILE,
+				'slug'          => 'cokama-llms-txt',
+				'prefix'        => 'cokama_ll',
+				'name'          => __( 'llms.txt & AI Crawler Control', 'cokama-llms-txt' ),
+				'version'       => COKAMA_LL_VERSION,
+				'text_domain'   => 'cokama-llms-txt',
 				'capability'    => 'manage_options',
-				'wporg_url'     => 'https://wordpress.org/plugins/iworksie-llms-txt/',
-				'description'   => __( 'Serves an /llms.txt file for AI tools and lets you choose which AI crawlers robots.txt allows.', 'iworksie-llms-txt' ),
+				'wporg_url'     => 'https://wordpress.org/plugins/cokama-llms-txt/',
+				'description'   => __( 'Serves an /llms.txt file for AI tools and lets you choose which AI crawlers robots.txt allows.', 'cokama-llms-txt' ),
 				'icon'          => 'dashicons-media-text',
-				'tagline'       => __( 'robots.txt is a request, not a lock. Well-behaved crawlers follow it; others may not.', 'iworksie-llms-txt' ),
+				'tagline'       => __( 'robots.txt is a request, not a lock. Well-behaved crawlers follow it; others may not.', 'cokama-llms-txt' ),
 				'site_page_url' => 'https://iworks.ie/wp-tools/llms-txt/',
-				'service_line'  => __( 'Not sure what AI tools should see? iWorks can set it up and keep it current for you →', 'iworksie-llms-txt' ),
+				'service_line'  => __( 'Not sure what AI tools should see? iWorks Ireland can set it up and keep it current for you →', 'cokama-llms-txt' ),
 			)
 		);
 
 		$screens = new Screens( $this->core );
 		$screens->hooks();
 		$this->core->menu()->add_submenu(
-			__( 'llms.txt', 'iworksie-llms-txt' ),
-			__( 'llms.txt', 'iworksie-llms-txt' ),
-			'iworksie-llms-txt',
+			__( 'llms.txt', 'cokama-llms-txt' ),
+			__( 'llms.txt', 'cokama-llms-txt' ),
+			'cokama-llms-txt',
 			array( $screens, 'render' )
 		);
 
@@ -108,7 +108,7 @@ final class Plugin {
 	 * @return void
 	 */
 	public function enqueue_assets( $hook ) {
-		if ( null === $this->core || false === strpos( (string) $hook, 'iworksie-llms-txt' ) ) {
+		if ( null === $this->core || false === strpos( (string) $hook, 'cokama-llms-txt' ) ) {
 			return;
 		}
 		$types = array();
@@ -123,47 +123,47 @@ final class Plugin {
 			);
 		}
 		wp_enqueue_script(
-			'iwiell-admin',
-			IWIELL_URL . 'assets/js/admin.js',
-			array( 'jquery', 'iwiell-iwt-core' ),
-			IWIELL_VERSION,
+			'cokama-ll-admin',
+			COKAMA_LL_URL . 'assets/js/admin.js',
+			array( 'jquery', 'cokama-ll-iwt-core' ),
+			COKAMA_LL_VERSION,
 			true
 		);
 		wp_localize_script(
-			'iwiell-admin',
-			'iwiellAdmin',
+			'cokama-ll-admin',
+			'cokama_llAdmin',
 			array(
 				'ajaxUrl'   => admin_url( 'admin-ajax.php' ),
-				'nonce'     => wp_create_nonce( 'iwiell_preview' ),
+				'nonce'     => wp_create_nonce( 'cokama_ll_preview' ),
 				'postTypes' => $types,
 				'strings'   => array(
-					'ajaxFailed'      => __( 'The preview could not run. Refresh this page and try again. If you are no longer logged in, sign in first.', 'iworksie-llms-txt' ),
-					'nonceFailed'     => __( 'Your login session expired. Refresh this page, then try again.', 'iworksie-llms-txt' ),
-					'timeout'         => __( 'The server took too long to answer. Try again.', 'iworksie-llms-txt' ),
-					'server'          => __( 'The server returned an error (HTTP 500). Look in wp-content/debug.log, then try again.', 'iworksie-llms-txt' ),
-					'sectionTitle'    => __( 'Section title', 'iworksie-llms-txt' ),
-					'source'          => __( 'Source', 'iworksie-llms-txt' ),
-					'fromPostType'    => __( 'From a post type', 'iworksie-llms-txt' ),
-					'manualLinks'     => __( 'Manual links', 'iworksie-llms-txt' ),
-					'postType'        => __( 'Post type', 'iworksie-llms-txt' ),
-					'addLink'         => __( 'Add link', 'iworksie-llms-txt' ),
-					'remove'          => __( 'Remove', 'iworksie-llms-txt' ),
-					'linkUrl'         => __( 'Link URL', 'iworksie-llms-txt' ),
-					'linkTitle'       => __( 'Link title', 'iworksie-llms-txt' ),
-					'linkDescription' => __( 'Link description', 'iworksie-llms-txt' ),
-					'moveSectionUp'   => __( 'Move section up', 'iworksie-llms-txt' ),
-					'moveSectionDown' => __( 'Move section down', 'iworksie-llms-txt' ),
-					'moveLinkUp'      => __( 'Move link up', 'iworksie-llms-txt' ),
-					'moveLinkDown'    => __( 'Move link down', 'iworksie-llms-txt' ),
-					'sectionDefault'  => __( 'Section', 'iworksie-llms-txt' ),
+					'ajaxFailed'      => __( 'The preview could not run. Refresh this page and try again. If you are no longer logged in, sign in first.', 'cokama-llms-txt' ),
+					'nonceFailed'     => __( 'Your login session expired. Refresh this page, then try again.', 'cokama-llms-txt' ),
+					'timeout'         => __( 'The server took too long to answer. Try again.', 'cokama-llms-txt' ),
+					'server'          => __( 'The server returned an error (HTTP 500). Look in wp-content/debug.log, then try again.', 'cokama-llms-txt' ),
+					'sectionTitle'    => __( 'Section title', 'cokama-llms-txt' ),
+					'source'          => __( 'Source', 'cokama-llms-txt' ),
+					'fromPostType'    => __( 'From a post type', 'cokama-llms-txt' ),
+					'manualLinks'     => __( 'Manual links', 'cokama-llms-txt' ),
+					'postType'        => __( 'Post type', 'cokama-llms-txt' ),
+					'addLink'         => __( 'Add link', 'cokama-llms-txt' ),
+					'remove'          => __( 'Remove', 'cokama-llms-txt' ),
+					'linkUrl'         => __( 'Link URL', 'cokama-llms-txt' ),
+					'linkTitle'       => __( 'Link title', 'cokama-llms-txt' ),
+					'linkDescription' => __( 'Link description', 'cokama-llms-txt' ),
+					'moveSectionUp'   => __( 'Move section up', 'cokama-llms-txt' ),
+					'moveSectionDown' => __( 'Move section down', 'cokama-llms-txt' ),
+					'moveLinkUp'      => __( 'Move link up', 'cokama-llms-txt' ),
+					'moveLinkDown'    => __( 'Move link down', 'cokama-llms-txt' ),
+					'sectionDefault'  => __( 'Section', 'cokama-llms-txt' ),
 				),
 			)
 		);
 		wp_enqueue_style(
-			'iwiell-admin',
-			IWIELL_URL . 'assets/css/admin.css',
-			array( 'iwiell-iwt-core' ),
-			IWIELL_VERSION
+			'cokama-ll-admin',
+			COKAMA_LL_URL . 'assets/css/admin.css',
+			array( 'cokama-ll-iwt-core' ),
+			COKAMA_LL_VERSION
 		);
 	}
 }

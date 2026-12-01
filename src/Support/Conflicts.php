@@ -2,10 +2,10 @@
 /**
  * Detect other llms.txt providers and physical files so this plugin does not serve a second copy.
  *
- * @package IWorksIE\LlmsTxt
+ * @package Cokama\LlmsTxt
  */
 
-namespace IWorksIE\LlmsTxt\Support;
+namespace Cokama\LlmsTxt\Support;
 
 /**
  * Conflict detection for /llms.txt and robots.txt.
@@ -22,28 +22,28 @@ final class Conflicts {
 		if ( self::physical_llms() ) {
 			$out[] = array(
 				'id'      => 'physical_llms',
-				'message' => __( 'A physical llms.txt file exists in the site root. WordPress filters cannot change a file on disk, so this plugin will not serve a second one unless you turn on “Use iWorks.ie\'s instead” after removing or renaming that file.', 'iworksie-llms-txt' ),
+				'message' => __( 'A physical llms.txt file exists in the site root. WordPress filters cannot change a file on disk, so this plugin will not serve a second one unless you turn on “Use Cokama\'s instead” after removing or renaming that file.', 'cokama-llms-txt' ),
 				'blocks'  => true,
 			);
 		}
 		if ( self::physical_robots() ) {
 			$out[] = array(
 				'id'      => 'physical_robots',
-				'message' => __( 'A physical robots.txt file exists in the site root. WordPress cannot change that file. AI crawler rules from this plugin will not appear in it.', 'iworksie-llms-txt' ),
+				'message' => __( 'A physical robots.txt file exists in the site root. WordPress cannot change that file. AI crawler rules from this plugin will not appear in it.', 'cokama-llms-txt' ),
 				'blocks'  => false,
 			);
 		}
 		if ( self::plain_permalinks() ) {
 			$out[] = array(
 				'id'      => 'plain',
-				'message' => __( 'Permalinks are set to Plain. /llms.txt cannot be served through a rewrite rule until you choose a different permalink structure.', 'iworksie-llms-txt' ),
+				'message' => __( 'Permalinks are set to Plain. /llms.txt cannot be served through a rewrite rule until you choose a different permalink structure.', 'cokama-llms-txt' ),
 				'blocks'  => true,
 			);
 		}
 		if ( self::home_in_subdirectory() ) {
 			$out[] = array(
 				'id'      => 'subdirectory',
-				'message' => __( 'This site’s home URL is in a subdirectory. Crawlers only read /llms.txt and /robots.txt at the domain root, so these rules will not be seen.', 'iworksie-llms-txt' ),
+				'message' => __( 'This site’s home URL is in a subdirectory. Crawlers only read /llms.txt and /robots.txt at the domain root, so these rules will not be seen.', 'cokama-llms-txt' ),
 				'blocks'  => false,
 			);
 		}
@@ -53,7 +53,7 @@ final class Conflicts {
 				'id'      => 'other_plugin',
 				'message' => sprintf(
 					/* translators: %s: plugin name */
-					__( '%s already serves llms.txt. This plugin will not serve a second copy unless you tick “Use iWorks.ie\'s instead”.', 'iworksie-llms-txt' ),
+					__( '%s already serves llms.txt. This plugin will not serve a second copy unless you tick “Use Cokama\'s instead”.', 'cokama-llms-txt' ),
 					$other
 				),
 				'blocks'  => true,
@@ -65,13 +65,13 @@ final class Conflicts {
 	/**
 	 * Whether this plugin should serve /llms.txt.
 	 *
-	 * Physical files and Plain permalinks always win. “Use iWorks.ie's instead” overrides other plugins.
+	 * Physical files and Plain permalinks always win. “Use Cokama's instead” overrides other plugins.
 	 *
 	 * @param array<string,mixed> $settings Settings.
 	 * @return bool
 	 */
 	public static function should_serve( $settings ) {
-		$override = ! empty( $settings['use_iworks_llms'] );
+		$override = ! empty( $settings['use_cokama_llms'] );
 		foreach ( self::all() as $row ) {
 			if ( 'plain' === $row['id'] || 'physical_llms' === $row['id'] ) {
 				return false;

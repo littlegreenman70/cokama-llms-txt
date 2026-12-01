@@ -2,16 +2,16 @@
 /**
  * llms.txt Markdown rendering.
  *
- * @package IWorksIE\LlmsTxt
+ * @package Cokama\LlmsTxt
  */
 
-namespace IWorksIE\LlmsTxt\Tests\Unit;
+namespace Cokama\LlmsTxt\Tests\Unit;
 
-use IWorksIE\LlmsTxt\Support\Renderer;
+use Cokama\LlmsTxt\Support\Renderer;
 use PHPUnit\Framework\TestCase;
 
 /**
- * @covers \IWorksIE\LlmsTxt\Support\Renderer
+ * @covers \Cokama\LlmsTxt\Support\Renderer
  */
 final class RendererTest extends TestCase {
 

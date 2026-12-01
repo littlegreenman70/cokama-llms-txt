@@ -5,7 +5,7 @@ parameters:
 	level: 6
 	treatPhpDocTypesAsCertain: false
 	paths:
-		- iworksie-llms-txt.php
+		- cokama-llms-txt.php
 		- uninstall.php
 		- src
 	bootstrapFiles:
