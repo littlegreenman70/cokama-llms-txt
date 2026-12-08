@@ -253,10 +253,12 @@ final class LlmsFixesTest extends WP_UnitTestCase {
 		Plugin::instance()->boot();
 		$admin = self::factory()->user->create( array( 'role' => 'administrator' ) );
 		wp_set_current_user( $admin );
-		$_GET['tab'] = 'robots';
+		$_GET['tab']      = 'robots';
+		$_GET['_wpnonce'] = wp_create_nonce( 'cokama_ll_tab' );
 		ob_start();
 		( new Screens( Plugin::instance()->core() ) )->render();
 		$html = ob_get_clean();
+		unset( $_GET['tab'], $_GET['_wpnonce'] );
 		if ( ! preg_match( '/id="cokama-ll-robots-form"(.*?)<\/form>/s', $html, $m ) ) {
 			$this->fail( 'robots form missing' );
 		}
