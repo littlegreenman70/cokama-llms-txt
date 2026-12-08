@@ -66,9 +66,9 @@ docker cp "$BUILD" "$WP:/var/www/html/wp-content/plugins/cokama-llms-txt"
 docker exec "$WP" chown -R www-data:www-data /var/www/html/wp-content/plugins
 
 if wp plugin activate cokama-llms-txt >/dev/null; then pass "activates"; else fail "activate"; fi
-if [ "$(wp plugin get cokama-llms-txt --field=version)" = "1.2.20" ]; then pass "version 1.2.20"; else fail "version"; fi
+if [ "$(wp plugin get cokama-llms-txt --field=version)" = "1.2.21" ]; then pass "version 1.2.21"; else fail "version"; fi
 
-if [ "$(wp option get cokama_ll_db_version)" = "1.2.20" ]; then pass "writes version option only"; else fail "version option"; fi
+if [ "$(wp option get cokama_ll_db_version)" = "1.2.21" ]; then pass "writes version option only"; else fail "version option"; fi
 BEFORE="$(wp eval 'echo implode(",", array(home_url(), site_url()));')"
 AFTER="$(wp eval 'echo implode(",", array(home_url(), site_url()));')"
 if [ "$BEFORE" = "$AFTER" ]; then pass "home and site URL unchanged"; else fail "URLs changed"; fi
