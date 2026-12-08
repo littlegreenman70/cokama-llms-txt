@@ -40,7 +40,43 @@ final class Ajax {
 	 * @return void
 	 */
 	public function hooks() {
+		add_action( 'admin_init', array( $this, 'register_payload_setting' ) );
 		add_action( 'wp_ajax_cokama_ll_preview', array( $this, 'preview' ) );
+	}
+
+	/**
+	 * Settings API sanitiser for preview JSON payloads.
+	 *
+	 * @return void
+	 */
+	public function register_payload_setting() {
+		register_setting(
+			'cokama_ll',
+			'cokama_ll_preview_payload',
+			array(
+				'type'              => 'string',
+				'sanitize_callback' => array( $this, 'sanitize_payload' ),
+				'default'           => '',
+				'show_in_rest'      => false,
+			)
+		);
+	}
+
+	/**
+	 * Decode and sanitise a preview payload JSON string.
+	 *
+	 * @param mixed $value Raw value.
+	 * @return array<string,mixed>
+	 */
+	public function sanitize_payload( $value ) {
+		if ( is_array( $value ) ) {
+			return Settings::sanitize( $value );
+		}
+		if ( ! is_string( $value ) ) {
+			return Settings::sanitize( array() );
+		}
+		$decoded = json_decode( $value, true );
+		return Settings::sanitize( is_array( $decoded ) ? $decoded : array() );
 	}
 
 	/**
@@ -57,14 +93,15 @@ final class Ajax {
 		if ( ! current_user_can( $cap ? $cap : 'manage_options' ) ) {
 			wp_die( esc_html__( 'You cannot run this tool.', 'cokama-llms-txt' ), '', array( 'response' => 403 ) );
 		}
-		$raw      = isset( $_POST['payload'] ) ? wp_unslash( $_POST['payload'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-		$decoded  = is_string( $raw ) ? json_decode( $raw, true ) : array();
-		$input    = is_array( $decoded ) ? $decoded : array();
-		$settings = Settings::sanitize( $input );
-		$name     = Settings::site_name();
-		$llms     = Renderer::render( $settings, $name, Sections::resolve( $settings ) );
-		$public   = (string) get_option( 'blog_public', '1' );
-		$robots   = Crawlers::full_robots( $settings, $public );
+		$settings = array();
+		if ( isset( $_POST['payload'] ) ) {
+			$clean    = sanitize_option( 'cokama_ll_preview_payload', wp_unslash( $_POST['payload'] ) );
+			$settings = is_array( $clean ) ? $clean : array();
+		}
+		$name   = Settings::site_name();
+		$llms   = Renderer::render( $settings, $name, Sections::resolve( $settings ) );
+		$public = (string) get_option( 'blog_public', '1' );
+		$robots = Crawlers::full_robots( $settings, $public );
 		wp_send_json_success(
 			array(
 				'llms'   => $llms,

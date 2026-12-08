@@ -27,7 +27,7 @@ final class ServeUninstallTest extends WP_UnitTestCase {
 	 */
 	public function test_content_excludes_private_password_and_noindex() {
 		Installer::activate( false );
-		$this->assertSame( '1.2.20', (string) get_option( 'cokama_ll_db_version' ) );
+		$this->assertSame( '1.2.21', (string) get_option( 'cokama_ll_db_version' ) );
 
 		self::factory()->post->create(
 			array(
@@ -89,7 +89,7 @@ final class ServeUninstallTest extends WP_UnitTestCase {
 	public function test_uninstall_php_removes_options_and_transients() {
 		Installer::activate( false );
 		update_option( 'cokama_ll_settings', array( 'summary' => 'keep-me-not' ) );
-		update_option( 'cokama_ll_db_version', '1.2.20' );
+		update_option( 'cokama_ll_db_version', '1.2.21' );
 		set_transient( 'cokama_ll_llms_body', 'cached-body', 60 );
 
 		if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {

@@ -2,7 +2,7 @@
 
 | Date (Europe/Dublin) | Decision | Reason |
 |----------------------|----------|--------|
-| 2026-12-01 | Rename to Cokama llms.txt 1.2.20 (`cokama-llms-txt`). | wordpress.org pending review: iWorks.ie overlaps another publisher. |
+| 2026-12-01 | Rename to Cokama llms.txt 1.2.21 (`cokama-llms-txt`). | wordpress.org pending review: iWorks.ie overlaps another publisher. |
 | 2026-11-29 | Prefix `iwiell` / `IWIELL`, namespace `IWorksIE\LlmsTxt` | Prompt 12. |
 | 2026-11-29 | Allow-all preset writes no extra robots.txt lines | Installing must change nothing on robots.txt. |
 | 2026-11-29 | Do not serve `/llms.txt` when a physical file, Plain permalinks, or another plugin (Yoast `enable_llms_txt`) already provides one | Default in the original spec. Offer “Use iWorks.ie's instead”. A physical file still wins. |
@@ -19,5 +19,5 @@
 | 2026-12-01 | Perplexity-User is in the catalog, not in training_ids | Perplexity documents it as a user-triggered fetch, like ChatGPT-User and Claude-User. It is not a training crawler. |
 | 2026-12-01 | Extra-text entity decode runs once and keeps line breaks | `plain_text()` collapsed the optional paragraph on every activation. Schema 1 migrates once. |
 | 2026-12-01 | AIOSEO and SEOPress conflict only when their llms.txt feature is on | Matching the Yoast and Rank Math checks. Active-only was a false positive. |
-| 2026-12-01 | Stay on plugin version 1.2.20 | DECISIONS-15 lockstep is all plugins at 1.2.20. This is still that unreleased PR. |
+| 2026-12-01 | Stay on plugin version 1.2.21 | DECISIONS-15 lockstep is all plugins at 1.2.21. This is still that unreleased PR. |
 | 2026-11-30 | Bump plugin and `Installer::VERSION` to 1.2.19 | Align with the suite. No functional changes. |

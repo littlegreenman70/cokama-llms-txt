@@ -33,7 +33,7 @@
 - Crawler form first submit is Save. AIOSEO/SEOPress conflict only when llms.txt is on.
 - Perplexity-User added to the catalog. Noindex before max. Description spacing and cap.
 - Preview debounce, stale ignore, exact -1 session expiry. Override checkbox not reset when hidden.
-- Version stays 1.2.20 (DECISIONS-15 lockstep). Zip not uploaded to live.
+- Version stays 1.2.21 (DECISIONS-15 lockstep). Zip not uploaded to live.
 
 ## 2026-12-01 (Prompt 15 follow-up)
 

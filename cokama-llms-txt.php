@@ -3,7 +3,7 @@
  * Plugin Name:       Cokama llms.txt
  * Plugin URI:        https://cokama.com/tools/llms-txt/
  * Description:       Serves an /llms.txt file for AI tools and lets you choose which AI crawlers robots.txt allows.
- * Version:           1.2.20
+ * Version:           1.2.21
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            iWorks Ireland
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'COKAMA_LL_VERSION', '1.2.20' );
+define( 'COKAMA_LL_VERSION', '1.2.21' );
 define( 'COKAMA_LL_FILE', __FILE__ );
 define( 'COKAMA_LL_PATH', plugin_dir_path( __FILE__ ) );
 define( 'COKAMA_LL_URL', plugin_dir_url( __FILE__ ) );

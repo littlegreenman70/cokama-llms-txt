@@ -64,7 +64,9 @@ final class Screens {
 				),
 			),
 			function ( $active ) {
-				if ( isset( $_GET['saved'] ) && '1' === sanitize_text_field( wp_unslash( (string) $_GET['saved'] ) ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display-only flag from our redirect.
+				if ( isset( $_GET['saved'], $_GET['_wpnonce'] )
+					&& wp_verify_nonce( sanitize_text_field( wp_unslash( (string) $_GET['_wpnonce'] ) ), 'cokama_ll_saved' )
+					&& '1' === sanitize_text_field( wp_unslash( (string) $_GET['saved'] ) ) ) {
 					echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Settings saved.', 'cokama-llms-txt' ) . '</p></div>';
 				}
 				if ( 'robots' === $active ) {
@@ -293,21 +295,21 @@ final class Screens {
 				$current['crawlers'] = Crawlers::apply_preset( $preset );
 			} else {
 				$current['preset']   = Crawlers::PRESET_CUSTOM;
-				$posted              = isset( $_POST['crawlers'] ) ? wp_unslash( $_POST['crawlers'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+				$posted              = isset( $_POST['crawlers'] ) ? map_deep( wp_unslash( $_POST['crawlers'] ), 'sanitize_text_field' ) : array();
 				$current['crawlers'] = is_array( $posted ) ? $posted : array();
 			}
 		} else {
-			$current['summary']         = isset( $_POST['summary'] ) ? wp_unslash( (string) $_POST['summary'] ) : $current['summary']; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-			$current['extra']           = isset( $_POST['extra'] ) ? wp_unslash( (string) $_POST['extra'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+			$current['summary']         = isset( $_POST['summary'] ) ? sanitize_textarea_field( wp_unslash( (string) $_POST['summary'] ) ) : $current['summary'];
+			$current['extra']           = isset( $_POST['extra'] ) ? sanitize_textarea_field( wp_unslash( (string) $_POST['extra'] ) ) : '';
 			$current['exclude_noindex'] = ! empty( $_POST['exclude_noindex'] );
 			if ( isset( $_POST['use_cokama_llms_present'] ) ) {
 				$current['use_cokama_llms'] = ! empty( $_POST['use_cokama_llms'] );
 			}
-			$sections            = isset( $_POST['sections'] ) ? wp_unslash( $_POST['sections'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+			$sections            = isset( $_POST['sections'] ) ? map_deep( wp_unslash( $_POST['sections'] ), 'sanitize_text_field' ) : array();
 			$current['sections'] = is_array( $sections ) ? $sections : $current['sections'];
 		}
 		Settings::save( $current );
-		wp_safe_redirect( admin_url( 'admin.php?page=cokama-llms-txt&tab=' . $tab . '&saved=1' ) );
+		wp_safe_redirect( wp_nonce_url( admin_url( 'admin.php?page=cokama-llms-txt&tab=' . $tab . '&saved=1' ), 'cokama_ll_saved' ) );
 		exit;
 	}
 }

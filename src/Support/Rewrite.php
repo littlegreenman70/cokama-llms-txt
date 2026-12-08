@@ -173,6 +173,10 @@ final class Rewrite {
 			}
 		}
 		status_header( 200 );
-		echo $body; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- text/plain body; Renderer escapes Markdown.
+		$out = fopen( 'php://output', 'wb' );
+		if ( false !== $out ) {
+			fwrite( $out, $body ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite -- text/plain body to php://output.
+			fclose( $out ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- text/plain body to php://output.
+		}
 	}
 }

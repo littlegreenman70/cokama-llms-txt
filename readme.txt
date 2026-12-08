@@ -4,7 +4,7 @@ Tags: llms.txt, robots.txt, ai, crawler, seo
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.20
+Stable tag: 1.2.21
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -60,7 +60,8 @@ The plugin warns you and does not serve a second copy unless you tick “Use Cok
 
 == Changelog ==
 
-= 1.2.20 =
+= 1.2.21 =
+* Stricter input sanitising and safer database queries. Readme wording.
 * Renamed to Cokama llms.txt. Improved file path handling and output escaping.
 * Plugin links now point to cokama.com.
 * Extra paragraph keeps line breaks and is migrated only once.
@@ -89,7 +90,7 @@ The plugin warns you and does not serve a second copy unless you tick “Use Cok
 
 == Upgrade Notice ==
 
-= 1.2.20 =
+= 1.2.21 =
 Renamed to Cokama llms.txt. Improved file path handling and output escaping. Plugin links now point to cokama.com.
 
 = 1.2.19 =
