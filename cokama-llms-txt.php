@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       Cokama llms.txt
- * Plugin URI:        https://cokama.com/tools/llms-txt/
+ * Plugin URI:        https://cokama.com/plugins/llms-txt/
  * Description:       Serves an /llms.txt file for AI tools and lets you choose which AI crawlers robots.txt allows.
  * Version:           1.2.22
  * Requires at least: 6.5
