@@ -35,7 +35,7 @@ final class Settings {
 			'sections'        => array(
 				array(
 					'id'             => 'pages',
-					'title'          => 'Pages',
+					'title'          => __( 'Pages', 'cokama-llms-txt' ),
 					'mode'           => 'query',
 					'post_type'      => 'page',
 					'max'            => 20,
@@ -44,7 +44,7 @@ final class Settings {
 				),
 				array(
 					'id'             => 'posts',
-					'title'          => 'Posts',
+					'title'          => __( 'Posts', 'cokama-llms-txt' ),
 					'mode'           => 'query',
 					'post_type'      => 'post',
 					'max'            => 20,

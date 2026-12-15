@@ -125,10 +125,11 @@ final class Plugin {
 		wp_enqueue_script(
 			'cokama-ll-admin',
 			COKAMA_LL_URL . 'assets/js/admin.js',
-			array( 'jquery', 'cokama_ll-iwt-core' ),
+			array( 'jquery', 'cokama_ll-iwt-core', 'wp-i18n' ),
 			COKAMA_LL_VERSION,
 			true
 		);
+		wp_set_script_translations( 'cokama-ll-admin', 'cokama-llms-txt', COKAMA_LL_PATH . 'languages' );
 		wp_localize_script(
 			'cokama-ll-admin',
 			'cokama_llAdmin',

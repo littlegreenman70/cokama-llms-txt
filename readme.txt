@@ -50,6 +50,10 @@ No. It only reads and serves your own site.
 
 The plugin warns you and does not serve a second copy unless you tick “Use Cokama's instead”. A physical file in the site root still wins, because WordPress cannot change a file on disk.
 
+= Can I help translate it? =
+
+Yes. Translations can be improved on translate.wordpress.org.
+
 == Screenshots ==
 
 1. The llms.txt tab with a live preview of the generated file.
@@ -61,6 +65,7 @@ The plugin warns you and does not serve a second copy unless you tick “Use Cok
 == Changelog ==
 
 = 1.2.21 =
+* Translation ready, with German, French, Spanish, Italian and Dutch included.
 * Stricter input sanitising and safer database queries. Readme wording.
 * Renamed to Cokama llms.txt. Improved file path handling and output escaping.
 * Plugin links now point to cokama.com.

@@ -1,6 +1,10 @@
 (function ($) {
 	'use strict';
 
+	function __(text, domain) {
+		return window.wp && window.wp.i18n ? window.wp.i18n.__(text, domain) : text;
+	}
+
 	var cfg = window.cokama_llAdmin || {};
 	var strings = cfg.strings || {};
 	var nextSectionIndex = 0;
@@ -54,8 +58,8 @@
 
 	function postTypeOptions() {
 		var types = cfg.postTypes || [
-			{ name: 'page', label: 'Page' },
-			{ name: 'post', label: 'Post' }
+			{ name: 'page', label: __('Page', 'cokama-llms-txt') },
+			{ name: 'post', label: __('Post', 'cokama-llms-txt') }
 		];
 		return types
 			.map(function (t) {
@@ -229,32 +233,32 @@
 			'<div class="cokama-ll-section">' +
 			'<p class="cokama-ll-section-toolbar">' +
 			'<button type="button" class="button cokama-ll-section-up">' +
-			escapeHtml(strings.moveSectionUp || 'Move section up') +
+			escapeHtml(strings.moveSectionUp || __('Move section up', 'cokama-llms-txt')) +
 			'</button> ' +
 			'<button type="button" class="button cokama-ll-section-down">' +
-			escapeHtml(strings.moveSectionDown || 'Move section down') +
+			escapeHtml(strings.moveSectionDown || __('Move section down', 'cokama-llms-txt')) +
 			'</button> ' +
 			'<button type="button" class="button-link cokama-ll-remove-section">' +
-			escapeHtml(strings.remove || 'Remove') +
+			escapeHtml(strings.remove || __('Remove', 'cokama-llms-txt')) +
 			'</button></p>' +
 			'<p><label>' +
-			escapeHtml(strings.sectionTitle || 'Section title') +
+			escapeHtml(strings.sectionTitle || __('Section title', 'cokama-llms-txt')) +
 			' <input type="text" name="sections[' +
 			i +
 			'][title]" value="' +
-			escapeHtml(strings.sectionDefault || 'Section') +
+			escapeHtml(strings.sectionDefault || __('Section', 'cokama-llms-txt')) +
 			'" /></label></p>' +
 			'<p><label>' +
-			escapeHtml(strings.source || 'Source') +
+			escapeHtml(strings.source || __('Source', 'cokama-llms-txt')) +
 			' <select name="sections[' +
 			i +
 			'][mode]"><option value="query">' +
-			escapeHtml(strings.fromPostType || 'From a post type') +
+			escapeHtml(strings.fromPostType || __('From a post type', 'cokama-llms-txt')) +
 			'</option><option value="manual">' +
-			escapeHtml(strings.manualLinks || 'Manual links') +
+			escapeHtml(strings.manualLinks || __('Manual links', 'cokama-llms-txt')) +
 			'</option></select></label> ' +
 			'<label>' +
-			escapeHtml(strings.postType || 'Post type') +
+			escapeHtml(strings.postType || __('Post type', 'cokama-llms-txt')) +
 			' <select name="sections[' +
 			i +
 			'][post_type]">' +
@@ -270,7 +274,7 @@
 			'][max]" value="20" />' +
 			'<div class="cokama-ll-links"></div>' +
 			'<p><button type="button" class="button-link cokama-ll-add-link">' +
-			escapeHtml(strings.addLink || 'Add link') +
+			escapeHtml(strings.addLink || __('Add link', 'cokama-llms-txt')) +
 			'</button></p></div>'
 		);
 	}
@@ -279,34 +283,34 @@
 		return (
 			'<div class="cokama-ll-link"><p>' +
 			'<label>' +
-			escapeHtml(strings.linkUrl || 'Link URL') +
+			escapeHtml(strings.linkUrl || __('Link URL', 'cokama-llms-txt')) +
 			' <input type="url" name="sections[' +
 			i +
 			'][items][' +
 			j +
 			'][url]" placeholder="" /></label> ' +
 			'<label>' +
-			escapeHtml(strings.linkTitle || 'Link title') +
+			escapeHtml(strings.linkTitle || __('Link title', 'cokama-llms-txt')) +
 			' <input type="text" name="sections[' +
 			i +
 			'][items][' +
 			j +
 			'][title]" /></label> ' +
 			'<label>' +
-			escapeHtml(strings.linkDescription || 'Link description') +
+			escapeHtml(strings.linkDescription || __('Link description', 'cokama-llms-txt')) +
 			' <input type="text" name="sections[' +
 			i +
 			'][items][' +
 			j +
 			'][description]" /></label> ' +
 			'<button type="button" class="button cokama-ll-link-up">' +
-			escapeHtml(strings.moveLinkUp || 'Move link up') +
+			escapeHtml(strings.moveLinkUp || __('Move link up', 'cokama-llms-txt')) +
 			'</button> ' +
 			'<button type="button" class="button cokama-ll-link-down">' +
-			escapeHtml(strings.moveLinkDown || 'Move link down') +
+			escapeHtml(strings.moveLinkDown || __('Move link down', 'cokama-llms-txt')) +
 			'</button> ' +
 			'<button type="button" class="button-link cokama-ll-remove-link">' +
-			escapeHtml(strings.remove || 'Remove') +
+			escapeHtml(strings.remove || __('Remove', 'cokama-llms-txt')) +
 			'</button></p></div>'
 		);
 	}

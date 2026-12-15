@@ -179,7 +179,7 @@ final class Crawlers {
 		if ( '0' === (string) $blog_public ) {
 			$lines   = array();
 			$lines[] = '';
-			$lines[] = '# Cokama llms.txt: search engines are discouraged on this site, so AI crawlers are asked not to fetch.';
+			$lines[] = '# ' . __( 'Cokama llms.txt: search engines are discouraged on this site, so AI crawlers are asked not to fetch.', 'cokama-llms-txt' );
 			foreach ( array_keys( self::catalog() ) as $id ) {
 				$lines[] = 'User-agent: ' . $id;
 				$lines[] = 'Disallow: /';
@@ -197,7 +197,7 @@ final class Crawlers {
 		}
 		$lines   = array();
 		$lines[] = '';
-		$lines[] = '# Cokama llms.txt: well-behaved crawlers follow robots.txt; others may not. This does not remove content already collected.';
+		$lines[] = '# ' . __( 'Cokama llms.txt: well-behaved crawlers follow robots.txt; others may not. This does not remove content already collected.', 'cokama-llms-txt' );
 		foreach ( $blocked as $id ) {
 			$lines[] = 'User-agent: ' . $id;
 			$lines[] = 'Disallow: /';
