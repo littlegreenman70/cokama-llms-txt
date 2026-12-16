@@ -1,0 +1,793 @@
+# Draft translation, needs a native speaker review
+# Copyright (C) 2026 iWorks Ireland
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Cokama llms.txt 1.2.22\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/cokama-llms-txt\n"
+"POT-Creation-Date: 2026-12-15T18:05:59+00:00\n"
+"PO-Revision-Date: 2026-12-15 18:00+0000\n"
+"Last-Translator: Cokama draft\n"
+"Language-Team: French\n"
+"Language: fr_FR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Domain: cokama-llms-txt\n"
+"X-Generator: Cokama draft\n"
+
+#. Plugin Name of the plugin
+#: cokama-llms-txt.php
+msgid "Cokama llms.txt"
+msgstr "Cokama llms.txt"
+
+#. Plugin URI of the plugin
+#: cokama-llms-txt.php
+msgid "https://cokama.com/tools/llms-txt/"
+msgstr "https://cokama.com/tools/llms-txt/"
+
+#. Description of the plugin
+#: cokama-llms-txt.php src/Plugin.php:82
+msgid ""
+"Serves an /llms.txt file for AI tools and lets you choose which AI crawlers "
+"robots.txt allows."
+msgstr ""
+"Servit un fichier /llms.txt pour les outils AI et vous permet de choisir "
+"quels rampeurs AI robots.txt permet."
+
+#. Author of the plugin
+#: cokama-llms-txt.php
+msgid "iWorks Ireland"
+msgstr "iWorks Ireland"
+
+#. Author URI of the plugin
+#: cokama-llms-txt.php
+msgid "https://cokama.com/"
+msgstr "https://cokama.com/"
+
+#: cokama-llms-txt.php:49
+msgid ""
+"Cokama llms.txt & AI Crawler Control is missing its vendor-prefixed library."
+" Run composer install, or install the release zip from cokama.com."
+msgstr ""
+"Cokama llms.txt & AI Crawler Control manque sa bibliothèque préfixée par le "
+"fournisseur. Exécutez l'installation du compositeur, ou installez le zip de "
+"libération depuis cokama.com."
+
+#. translators: 1: required PHP version, 2: current PHP version
+#: cokama-llms-txt.php:56
+#, php-format
+msgid ""
+"Cokama llms.txt & AI Crawler Control requires PHP %1$s or higher. This site "
+"is running PHP %2$s."
+msgstr ""
+"Cokama llms.txt & AI Crawler Control nécessite PHP %1$s ou plus. Ce site est"
+" en cours d'exécution PHP %2$s."
+
+#. translators: 1: required WordPress version, 2: current WordPress version
+#: cokama-llms-txt.php:69
+#, php-format
+msgid ""
+"Cokama llms.txt & AI Crawler Control requires WordPress %1$s or higher. This"
+" site is running WordPress %2$s."
+msgstr ""
+"Cokama llms.txt & AI Crawler Control nécessite WordPress %1$s ou plus. Ce "
+"site est en cours d'exécution WordPress %2$s."
+
+#: cokama-llms-txt.php:108
+msgid ""
+"Cokama llms.txt & AI Crawler Control could not load its shared tools "
+"library."
+msgstr ""
+"Cokama llms.txt & AI Crawler Control n'a pas pu charger sa bibliothèque "
+"d'outils partagés."
+
+#: src/Admin/Ajax.php:94
+msgid "You cannot run this tool."
+msgstr "Vous ne pouvez pas lancer cet outil."
+
+#: src/Admin/Screens.php:54 src/Admin/Screens.php:283
+msgid "Sorry, you are not allowed to do that."
+msgstr "Désolé, vous n'avez pas le droit de faire ça."
+
+#: src/Admin/Screens.php:62 src/Plugin.php:93 src/Plugin.php:94
+msgid "llms.txt"
+msgstr "llms.txt"
+
+#: src/Admin/Screens.php:63
+msgid "AI crawlers"
+msgstr "Robots IA"
+
+#: src/Admin/Screens.php:70
+msgid "Settings saved."
+msgstr "Paramètres enregistrés."
+
+#: src/Admin/Screens.php:93
+msgid ""
+"Well-behaved crawlers follow robots.txt; others may not. This plugin does "
+"not remove content already collected, and it does not lock anything."
+msgstr ""
+"Les rampeurs bien entretenus suivent robots.txt; d'autres ne le sont peut-"
+"être pas. Ce plugin ne supprime pas le contenu déjà collecté, et il ne "
+"verrouille rien."
+
+#: src/Admin/Screens.php:102
+msgid "One-line summary"
+msgstr "Résumé d'une ligne"
+
+#: src/Admin/Screens.php:104
+msgid "Optional paragraph"
+msgstr "Paragraphe facultatif"
+
+#: src/Admin/Screens.php:110
+msgid ""
+"Exclude pages and posts marked noindex in Yoast or Rank Math (on by "
+"default)."
+msgstr ""
+"Exclure les pages et les messages marqués noindex dans Yoast ou Rank Math "
+"(sur par défaut)."
+
+#: src/Admin/Screens.php:117
+msgid "Use Cokama's instead"
+msgstr "Utilisez plutôt Cokama's"
+
+#: src/Admin/Screens.php:119
+msgid "Sections"
+msgstr "Chapitres"
+
+#: src/Admin/Screens.php:125
+msgid "Add section"
+msgstr "Ajouter une section"
+
+#: src/Admin/Screens.php:126
+msgid "Preview of llms.txt"
+msgstr "Aperçu de llms.txt"
+
+#: src/Admin/Screens.php:129
+msgid "View your llms.txt"
+msgstr "Visualisez votre llms.txt"
+
+#: src/Admin/Screens.php:131
+msgid "This plugin is not serving /llms.txt yet (see the warnings above)."
+msgstr ""
+"Ce plugin ne sert pas encore /llms.txt (voir les avertissements ci-dessus)."
+
+#: src/Admin/Screens.php:133
+msgid "Save llms.txt"
+msgstr "Enregistrer llms.txt"
+
+#: src/Admin/Screens.php:148 src/Plugin.php:155 assets/js/admin.js:236
+msgid "Move section up"
+msgstr "Déplacer la section vers le haut"
+
+#: src/Admin/Screens.php:149 src/Plugin.php:156 assets/js/admin.js:239
+msgid "Move section down"
+msgstr "Déplacer la section vers le bas"
+
+#: src/Admin/Screens.php:150 src/Admin/Screens.php:212 src/Plugin.php:151
+#: assets/js/admin.js:242 assets/js/admin.js:313
+msgid "Remove"
+msgstr "Retirer"
+
+#: src/Admin/Screens.php:152 src/Plugin.php:145 assets/js/admin.js:245
+msgid "Section title"
+msgstr "Titre de la section"
+
+#: src/Admin/Screens.php:153 src/Plugin.php:146 assets/js/admin.js:252
+msgid "Source"
+msgstr "Source"
+
+#: src/Admin/Screens.php:158 src/Plugin.php:147 assets/js/admin.js:256
+msgid "From a post type"
+msgstr "A partir d'un type de poste"
+
+#: src/Admin/Screens.php:163 src/Plugin.php:148 assets/js/admin.js:258
+msgid "Manual links"
+msgstr "Liens manuels"
+
+#: src/Admin/Screens.php:165 src/Plugin.php:149 assets/js/admin.js:261
+msgid "Post type"
+msgstr "Type de poste"
+
+#: src/Admin/Screens.php:190 src/Plugin.php:150 assets/js/admin.js:277
+msgid "Add link"
+msgstr "Ajouter un lien"
+
+#: src/Admin/Screens.php:207 src/Plugin.php:152 assets/js/admin.js:286
+msgid "Link URL"
+msgstr "URL du lien"
+
+#: src/Admin/Screens.php:208 src/Plugin.php:153 assets/js/admin.js:293
+msgid "Link title"
+msgstr "Titre du lien"
+
+#: src/Admin/Screens.php:209 src/Plugin.php:154 assets/js/admin.js:300
+msgid "Link description"
+msgstr "Description du lien"
+
+#: src/Admin/Screens.php:210 src/Plugin.php:157 assets/js/admin.js:307
+msgid "Move link up"
+msgstr "Déplacer le lien vers le haut"
+
+#: src/Admin/Screens.php:211 src/Plugin.php:158 assets/js/admin.js:310
+msgid "Move link down"
+msgstr "Déplacer le lien vers le bas"
+
+#: src/Admin/Screens.php:228
+msgid ""
+"Well-behaved crawlers follow robots.txt; others may not. This does not "
+"remove content already collected. “Allow all” adds no extra robots.txt lines"
+" unless “Discourage search engines” is on, in which case this plugin also "
+"asks the listed AI crawlers not to fetch."
+msgstr ""
+"Les rampeurs bien entretenus suivent robots.txt; d'autres ne le sont peut-"
+"être pas. Cela ne supprime pas le contenu déjà collecté. -Offre all "
+"-robots.txt n'ajoute pas de lignes supplémentaires à moins que les moteurs "
+"de recherche -Offre sont activés, auquel cas ce plugin demande également aux"
+" rampeurs AI répertoriés de ne pas récupérer."
+
+#: src/Admin/Screens.php:229
+msgid ""
+"ChatGPT-User, Claude-User and Perplexity-User fetch pages because a person "
+"asked, and those companies say robots.txt may not apply, so Block on those "
+"rows is weaker. Blocking Google-Extended does not keep a site out of "
+"Google’s AI Overviews, which use ordinary Googlebot. llms.txt is a community"
+" proposal and few AI companies say they read it."
+msgstr ""
+"ChatGPT-User, Claude-User et Perplexity-User récupèrent des pages parce "
+"qu'une personne a demandé, et ces entreprises disent robots.txt peut ne pas "
+"s'appliquer, donc Block sur ces lignes est plus faible. Bloquer Google-"
+"Extended ne maintient pas un site hors de Google’s AI Overviews, qui "
+"utilisent ordinaire Googlebot. llms.txt est une proposition communautaire et"
+" peu d'entreprises d'IA disent qu'elles la lisent."
+
+#: src/Admin/Screens.php:231
+msgid ""
+"Search engines are discouraged on this site (Settings → Reading). AI "
+"crawlers are asked not to fetch either."
+msgstr ""
+"Les moteurs de recherche sont découragés sur ce site (Paramètres → Lecture)."
+" On demande aux rampeurs d'IA de ne pas aller chercher non plus."
+
+#: src/Admin/Screens.php:234
+msgid ""
+"A physical robots.txt file exists in the site root, so these rules will not "
+"appear on the live file."
+msgstr ""
+"Un fichier physique robots.txt existe dans la racine du site, de sorte que "
+"ces règles n'apparaîtront pas sur le fichier en direct."
+
+#: src/Admin/Screens.php:237 src/Support/Conflicts.php:46
+msgid ""
+"This site’s home URL is in a subdirectory. Crawlers only read /llms.txt and "
+"/robots.txt at the domain root, so these rules will not be seen."
+msgstr ""
+"L'URL d'accueil de ce site est dans un sous-répertoire. Crawlers seulement "
+"lire /llms.txt et /robots.txt à la racine du domaine, de sorte que ces "
+"règles ne seront pas vues."
+
+#: src/Admin/Screens.php:243 src/Admin/Screens.php:272
+msgid "Save crawler rules"
+msgstr "Sauvegardez les règles de rampeur"
+
+#: src/Admin/Screens.php:252
+msgid "Crawler"
+msgstr "Crawler"
+
+#: src/Admin/Screens.php:252
+msgid "Used for"
+msgstr "Utilisé pour"
+
+#: src/Admin/Screens.php:252
+msgid "Allow"
+msgstr "Permettre"
+
+#: src/Admin/Screens.php:252
+msgid "Block"
+msgstr "Bloquer"
+
+#: src/Admin/Screens.php:269
+msgid "Preview of robots.txt"
+msgstr "Aperçu de robots.txt"
+
+#: src/Admin/Screens.php:271
+msgid "View the live robots.txt"
+msgstr "Visionner l'robots.txt en direct"
+
+#: src/Plugin.php:77
+msgid "llms.txt & AI Crawler Control"
+msgstr "llms.txt et contrôle des robots IA"
+
+#: src/Plugin.php:84
+msgid ""
+"robots.txt is a request, not a lock. Well-behaved crawlers follow it; others"
+" may not."
+msgstr ""
+"robots.txt est une requête, pas une serrure. Les rampeurs bien-être le "
+"suivent; d'autres ne le suivent peut-être pas."
+
+#: src/Plugin.php:86
+msgid ""
+"Not sure what AI tools should see? iWorks Ireland can set it up and keep it "
+"current for you →"
+msgstr ""
+"Vous ne savez pas quels outils d'IA devraient voir? iWorks Ireland peut le "
+"configurer et le garder à jour pour vous →"
+
+#: src/Plugin.php:141
+msgid ""
+"The preview could not run. Refresh this page and try again. If you are no "
+"longer logged in, sign in first."
+msgstr ""
+"L'aperçu ne pouvait pas courir. Rafraîchir cette page et essayer à nouveau. "
+"Si vous n'êtes plus connecté, connectez-vous d'abord."
+
+#: src/Plugin.php:142
+msgid "Your login session expired. Refresh this page, then try again."
+msgstr ""
+"Votre session de connexion a expiré. Rafraîchir cette page, puis réessayer."
+
+#: src/Plugin.php:143
+msgid "The server took too long to answer. Try again."
+msgstr "Le serveur a mis trop de temps à répondre. Essaie encore."
+
+#: src/Plugin.php:144
+msgid ""
+"The server returned an error (HTTP 500). Look in wp-content/debug.log, then "
+"try again."
+msgstr ""
+"Le serveur a retourné une erreur (HTTP 500). Regardez dans wp-"
+"content/debug.log, puis essayez à nouveau."
+
+#: src/Plugin.php:159 assets/js/admin.js:249
+msgid "Section"
+msgstr "Section"
+
+#: src/Support/Conflicts.php:25
+msgid ""
+"A physical llms.txt file exists in the site root. WordPress filters cannot "
+"change a file on disk, so this plugin will not serve a second one unless you"
+" turn on “Use Cokama's instead” after removing or renaming that file."
+msgstr ""
+"Un fichier physique llms.txt existe dans la racine du site. Les filtres "
+"WordPress ne peuvent pas changer un fichier sur le disque, donc ce plugin ne"
+" servira pas un second à moins que vous ne l'activiez -Utilisez Cokama's à "
+"la place-- après avoir supprimé ou renommé ce fichier."
+
+#: src/Support/Conflicts.php:32
+msgid ""
+"A physical robots.txt file exists in the site root. WordPress cannot change "
+"that file. AI crawler rules from this plugin will not appear in it."
+msgstr ""
+"Un fichier physique robots.txt existe dans la racine du site. WordPress ne "
+"peut pas modifier ce fichier. Les règles de l'IA rampeur de ce plugin "
+"n'apparaîtront pas dedans."
+
+#: src/Support/Conflicts.php:39
+msgid ""
+"Permalinks are set to Plain. /llms.txt cannot be served through a rewrite "
+"rule until you choose a different permalink structure."
+msgstr ""
+"Les permaliens sont définis à Plain. /llms.txt ne peut pas être servi par "
+"une règle de réécriture jusqu'à ce que vous choisissiez une structure "
+"permalien différente."
+
+#. translators: %s: plugin name
+#: src/Support/Conflicts.php:56
+#, php-format
+msgid ""
+"%s already serves llms.txt. This plugin will not serve a second copy unless "
+"you tick “Use Cokama's instead”."
+msgstr ""
+"%s sert déjà llms.txt. Ce plugin ne servira pas une seconde copie à moins "
+"que vous cochez -Utilisez Cokama's à la place."
+
+#: src/Support/Crawlers.php:29
+msgid "OpenAI training crawler"
+msgstr "Rinceur d'entraînement OpenAI"
+
+#: src/Support/Crawlers.php:33
+msgid "OpenAI search indexing"
+msgstr "Indexation de recherche OpenAI"
+
+#: src/Support/Crawlers.php:37
+msgid "ChatGPT fetching a page when a person asks"
+msgstr "ChatGPT chercher une page quand une personne demande"
+
+#: src/Support/Crawlers.php:41
+msgid "Anthropic training crawler"
+msgstr "Rinceur d'entraînement anthropique"
+
+#: src/Support/Crawlers.php:45
+msgid "Anthropic search indexing"
+msgstr "Indexation de la recherche anthropique"
+
+#: src/Support/Crawlers.php:49
+msgid "Claude fetching a page when a person asks"
+msgstr "Claude chercher une page quand une personne demande"
+
+#: src/Support/Crawlers.php:53
+msgid "Google Gemini / Vertex training"
+msgstr "Google Gemini / entraînement Vertex"
+
+#: src/Support/Crawlers.php:57
+msgid "Apple Intelligence training"
+msgstr "Apple Formation en renseignement"
+
+#: src/Support/Crawlers.php:61
+msgid "Perplexity search crawler"
+msgstr "Recherche de perplexité"
+
+#: src/Support/Crawlers.php:65
+msgid "Perplexity fetching a page when a person asks"
+msgstr "Perplexité de chercher une page quand une personne demande"
+
+#: src/Support/Crawlers.php:69
+msgid "Common Crawl, used to train many models"
+msgstr "Crawl commun, utilisé pour former de nombreux modèles"
+
+#: src/Support/Crawlers.php:73
+msgid "ByteDance training crawler"
+msgstr "Rinceur d'entraînement ByteDance"
+
+#: src/Support/Crawlers.php:77
+msgid "Meta AI training crawler"
+msgstr "Robot d'entraînement Meta AI"
+
+#: src/Support/Crawlers.php:81
+msgid "Amazon search and training crawler"
+msgstr "Recherche et formation d'Amazon rampeur"
+
+#: src/Support/Crawlers.php:85
+msgid "Cohere training crawler"
+msgstr "Robot d'entraînement Cohere"
+
+#: src/Support/Crawlers.php:115
+msgid "Allow all"
+msgstr "Permettre tout"
+
+#: src/Support/Crawlers.php:116
+msgid "Allow AI search but block training"
+msgstr "Autoriser la recherche d'IA mais bloquer l'entraînement"
+
+#: src/Support/Crawlers.php:117
+msgid "Block all AI"
+msgstr "Bloquer toute l'IA"
+
+#: src/Support/Crawlers.php:118
+msgid "Custom"
+msgstr "Personnalisé"
+
+#: src/Support/Crawlers.php:182
+msgid ""
+"Cokama llms.txt: search engines are discouraged on this site, so AI crawlers"
+" are asked not to fetch."
+msgstr ""
+"Cokama llms.txt: les moteurs de recherche sont découragés sur ce site, donc "
+"les rampeurs AI sont invités à ne pas chercher."
+
+#: src/Support/Crawlers.php:200
+msgid ""
+"Cokama llms.txt: well-behaved crawlers follow robots.txt; others may not. "
+"This does not remove content already collected."
+msgstr ""
+"Cokama llms.txt : les rampeurs bien entretenus suivent robots.txt; d'autres "
+"peuvent ne pas le faire. Cela ne supprime pas le contenu déjà collecté."
+
+#: src/Support/Settings.php:38
+msgid "Pages"
+msgstr "Pages"
+
+#: src/Support/Settings.php:47
+msgid "Posts"
+msgstr "Postes"
+
+#: vendor-prefixed/cokama/tools-core/src/Report.php:56
+msgid "Site"
+msgstr "Site"
+
+#: vendor-prefixed/cokama/tools-core/src/Report.php:59
+msgid "Date"
+msgstr "Date"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:51
+msgid "Cokama Tools"
+msgstr "Cokama Tools"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:52
+msgid "Overview"
+msgstr "Aperçu"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:53
+msgid "Open"
+msgstr "Ouvrir"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:54
+msgid "More free Cokama plugins by iWorks Ireland"
+msgstr "Plus de plugins Cokama gratuits par iWorks Ireland"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:55
+msgid "More free Cokama plugins by iWorks Ireland →"
+msgstr "Plus de plugins Cokama gratuits par iWorks Ireland →"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:56
+msgid "Rate this plugin"
+msgstr "Évaluer ce plugin"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:57
+#: vendor-prefixed/assets/js/iwt-core.js:265
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:265
+msgid "Good"
+msgstr "Bon"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:58
+#: vendor-prefixed/assets/js/iwt-core.js:260
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:260
+msgid "Recommended"
+msgstr "Recommandé"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:59
+#: vendor-prefixed/assets/js/iwt-core.js:255
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:255
+msgid "Critical"
+msgstr "Critique"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:60
+#: vendor-prefixed/assets/js/iwt-core.js:271
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:271
+msgid "Info"
+msgstr "Info"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:61
+#: vendor-prefixed/assets/js/iwt-core.js:94
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:94
+msgid "Why it matters"
+msgstr "Pourquoi c'est important"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:62
+#: vendor-prefixed/assets/js/iwt-core.js:102
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:102
+msgid "How to fix"
+msgstr "Comment corriger"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:63
+#: vendor-prefixed/assets/js/iwt-core.js:516
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:516
+msgid "Copy"
+msgstr "Copier"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:64
+#: vendor-prefixed/assets/js/iwt-core.js:514
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:514
+msgid "Copied"
+msgstr "Copié"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:65
+msgid "Copy report"
+msgstr "Copier le rapport"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:66
+msgid "Download report"
+msgstr "Télécharger le rapport"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:67
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:109
+#: vendor-prefixed/assets/js/iwt-core.js:396
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:396
+msgid "Run checks"
+msgstr "Lancer les vérifications"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:68
+#: vendor-prefixed/assets/js/iwt-core.js:362
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:362
+msgid "Running…"
+msgstr "En cours…"
+
+#. translators: 1: current check number, 2: total checks
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:70
+#: vendor-prefixed/assets/js/iwt-core.js:340
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:340
+msgid "Checking {current} of {total}…"
+msgstr "Vérification de l'{current} de l'{total}..."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:71
+msgid "Cancel"
+msgstr "Annuler"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:72
+msgid "Resume"
+msgstr "Reprendre"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:73
+msgid "Start"
+msgstr "Démarrer"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:74
+msgid "Cancelled"
+msgstr "Annulé"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:75
+msgid "Done"
+msgstr "Terminé"
+
+#. translators: {message}: error message
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:77
+msgid "Check failed: {message}"
+msgstr "La vérification a échoué : {message}"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:78
+msgid "No Cokama Tools plugins are active yet."
+msgstr "Aucun plugin Cokama Tools n'est encore actif."
+
+#. translators: {version}: version number
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:80
+msgid "Version {version}"
+msgstr "Version {version}"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:81
+msgid "Directory could not be read"
+msgstr "Impossible de lire le répertoire"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:82
+msgid "Looks like a backup folder that may not belong in production."
+msgstr ""
+"On dirait un dossier de sauvegarde qui n'appartient pas à la production."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:83
+msgid "Cache directory that can usually be rebuilt."
+msgstr "Cache répertoire qui peut généralement être reconstruit."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:84
+msgid "Version control metadata that should not ship to production."
+msgstr ""
+"Contrôler les métadonnées qui ne devraient pas être expédiées à la "
+"production."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:85
+msgid "Node.js dependencies folder, usually not needed on production."
+msgstr ""
+"Dossier des dépendances Node.js, habituellement pas nécessaire sur la "
+"production."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:86
+msgid "Log file that can grow large and may contain sensitive data."
+msgstr ""
+"Fichier journal qui peut croître en grande taille et peut contenir des "
+"données sensibles."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:87
+msgid "Archive file that may be leftover from a migration or backup."
+msgstr ""
+"Fichier d'archives qui peut être laissé à partir d'une migration ou de "
+"sauvegarde."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:88
+msgid "Large SQL dump that should not live in the web root."
+msgstr "Large dump SQL qui ne devrait pas vivre dans la racine web."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:89
+msgid "Progress"
+msgstr "Progression"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:90
+msgid "Check results"
+msgstr "Résultats des vérifications"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:91
+msgid "Health summary"
+msgstr "Résumé de santé"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:92
+msgid "Installed Cokama Tools plugins"
+msgstr "Plugins Cokama Tools installés"
+
+#. translators: {version}: version number
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:94
+msgid "v{version}"
+msgstr "v{version}"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:95
+msgid "Starting scan…"
+msgstr "Démarrage de l'analyse…"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:96
+msgid "Scanning…"
+msgstr "Analyse en cours…"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:97
+msgid "Scan complete"
+msgstr "Analyse terminée"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:98
+msgid "Scan again"
+msgstr "Relancer l'analyse"
+
+#. translators: {ago}: time since the scan finished
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:100
+msgid "Scan complete, {ago}"
+msgstr "Scanné, {ago}"
+
+#. translators: {count}: number of extra items
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:102
+#: vendor-prefixed/assets/js/iwt-core.js:150
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:150
+msgid "and {count} more"
+msgstr "et {count} plus"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:103
+msgid "Invalid nonce."
+msgstr "Nonce invalide."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:104
+msgid "Sorry, you are not allowed to access this page."
+msgstr "Désolé, vous n'êtes pas autorisé à accéder à cette page."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:105
+msgid "No report data."
+msgstr "Aucune donnée de rapport."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:106
+msgid "Cokama Tools styles could not be loaded; please reinstall the plugin"
+msgstr ""
+"Les styles Cokama Tools ne peuvent pas être chargés; veuillez réinstaller le"
+" plugin"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:107
+msgid "Run your first health check"
+msgstr "Faites votre premier bilan de santé"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:108
+msgid "Takes about 10 seconds and changes nothing on your site."
+msgstr "Cela prend environ 10 secondes et ne change rien sur votre site."
+
+#. translators: {count}: number of passed checks
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:111
+#: vendor-prefixed/assets/js/iwt-core.js:164
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:164
+msgid "Passed checks ({count})"
+msgstr "Vérifications réussies ({count})"
+
+#. translators: {count}: number of critical checks
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:113
+#: vendor-prefixed/assets/js/iwt-core.js:161
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:161
+msgid "Critical ({count})"
+msgstr "Critique ({count})"
+
+#. translators: {count}: number of recommended checks
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:115
+#: vendor-prefixed/assets/js/iwt-core.js:162
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:162
+msgid "Recommended ({count})"
+msgstr "Recommandé ({count})"
+
+#. translators: {count}: number of info checks
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:117
+#: vendor-prefixed/assets/js/iwt-core.js:163
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:163
+msgid "Info ({count})"
+msgstr "Informations ({count})"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:118
+#: vendor-prefixed/assets/js/iwt-core.js:250
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:250
+msgid "All"
+msgstr "Tout"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:119
+msgid "A previous scan was interrupted. Resume where it left off?"
+msgstr "Un scan précédent a été interrompu. Tu sais où ça s'est arrêté ?"
+
+#: assets/js/admin.js:61
+msgid "Page"
+msgstr "Page"
+
+#: assets/js/admin.js:62
+msgid "Post"
+msgstr "Article"
+
+#: vendor-prefixed/assets/js/iwt-core.js:383
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:383
+msgid "Request failed"
+msgstr "La demande a échoué"
